@@ -225,6 +225,18 @@ const slots = {
 	"build-log-1": buildLog(),
 	"build-log-2": buildLog(),
 	"build-log-3": buildLog(),
+
+	// ── Landing page photography (fills its container) ──
+	"hero-photo": photo(
+		"Hero: a lifter at the bar, Kin seated on the sleeve, warm low light, centred subject (the KIN wordmark splits around it)",
+		"A lifter chalked up at a barbell with Kin clipped on",
+	),
+	"mode-reps": photo("Mid-squat, Kin on the bar, left third kept dark for text", "A lifter mid-squat with Kin on the bar"),
+	"mode-speed": photo("Bench press lockout, motion in the bar, left third dark", "A bench press with Kin on the bar"),
+	"mode-depth": photo("Deadlift from the side, full range visible, left third dark", "A deadlift with Kin on the bar"),
+	"mode-log": photo("Racking the bar, phone on the bench showing the logged set", "Racking the bar with the logged set on a phone"),
+	"proof-results": photo("Chart of Kin vs encoder, or the team at the rig", "Kin accuracy testing", [16, 9]),
+	"footer-photo": photo("Kin on a keyring next to earbuds and a gym bag, close crop", "Kin on a keyring next to a gym bag"),
 	"preorder-thumb": {
 		type: "image",
 		aspect: { desktop: [1, 1] },
@@ -258,6 +270,16 @@ function detail(description: string, alt: string): MediaSlotDef {
 		type: "image",
 		aspect: { desktop: [4, 5] },
 		recommended: "1080×1350 AVIF + WebP + JPG",
+		description,
+		alt,
+	};
+}
+
+function photo(description: string, alt: string, ratio?: Ratio): MediaSlotDef {
+	return {
+		type: "image",
+		...(ratio ? { aspect: { desktop: ratio } } : {}),
+		recommended: ratio ? "1920×1080 AVIF + WebP + JPG" : "2560×1440 desktop + 1080×1920 mobile, AVIF + WebP + JPG",
 		description,
 		alt,
 	};

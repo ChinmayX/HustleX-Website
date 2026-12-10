@@ -1,20 +1,7 @@
-import { Footer } from "@/kin/components/Footer";
-import { Nav } from "@/kin/components/Nav";
-import { AppShowcase } from "@/kin/components/sections/AppShowcase";
-import { Clip } from "@/kin/components/sections/Clip";
-import { Faq } from "@/kin/components/sections/Faq";
-import { FinalCta } from "@/kin/components/sections/FinalCta";
-import { FounderNote } from "@/kin/components/sections/FounderNote";
-import { Founders } from "@/kin/components/sections/Founders";
-import { Hero } from "@/kin/components/sections/Hero";
-import { How } from "@/kin/components/sections/How";
-import { Metrics } from "@/kin/components/sections/Metrics";
-import { ObjectSection } from "@/kin/components/sections/ObjectSection";
-import { Problem } from "@/kin/components/sections/Problem";
-import { Proof } from "@/kin/components/sections/Proof";
-import { Specs } from "@/kin/components/sections/Specs";
-import { Trust } from "@/kin/components/sections/Trust";
-import { StickyBar } from "@/kin/components/StickyBar";
+import { AppSection } from "@/kin/components/landing/AppSection";
+import { Faq, LandingFooter, Preorder, Proof, Specs, Thesis, Wall } from "@/kin/components/landing/Bottom";
+import { Day, How, Modes } from "@/kin/components/landing/Middle";
+import { Film, Hero, LandingNav, Shift, Statement } from "@/kin/components/landing/Top";
 import { kinConfig, kinUrl } from "@/kin/config";
 import { faq } from "@/kin/content/faq";
 import { seo } from "@/kin/content/home";
@@ -53,32 +40,33 @@ const jsonLd = () => {
 	];
 };
 
+// Layout and pacing modelled on aina.com (main reference) and electronicmaterialsoffice.com.
+// The previous section components in src/kin/components/sections/ are no longer used here.
 const KinHome = () => (
-	<>
-		<Nav />
+	<div className="kl">
+		<LandingNav />
 		<main id="main">
 			<Hero />
-			<Problem />
-			<Clip />
+			<Film />
+			<Statement />
+			<Shift />
 			<How />
-			<Metrics />
-			<AppShowcase />
-			<ObjectSection />
+			<Modes />
+			<Day />
+			<AppSection />
+			<Thesis />
+			<Wall />
 			<Proof />
-			<Founders />
-			<FounderNote />
 			<Specs />
+			<Preorder />
 			<Faq />
-			<FinalCta />
-			<Trust />
 		</main>
-		<Footer />
-		<StickyBar />
+		<LandingFooter />
 		<script
 			type="application/ld+json"
 			// eslint-disable-next-line react/no-danger
 			dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }}
 		/>
-	</>
+	</div>
 );
 export default KinHome;
