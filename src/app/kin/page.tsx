@@ -1,6 +1,6 @@
 import { AppSection } from "@/kin/components/landing/AppSection";
-import { Faq, LandingFooter, Preorder, Proof, Specs, Thesis, Wall } from "@/kin/components/landing/Bottom";
-import { Day, How, Modes } from "@/kin/components/landing/Middle";
+import { Faq, LandingFooter, Preorder, Proof, Quotes, Specs, Thesis, Wall } from "@/kin/components/landing/Bottom";
+import { Chapters, Day, How, Modes } from "@/kin/components/landing/Middle";
 import { Film, Hero, LandingNav, Shift, Statement } from "@/kin/components/landing/Top";
 import { kinConfig, kinUrl } from "@/kin/config";
 import { faq } from "@/kin/content/faq";
@@ -40,7 +40,8 @@ const jsonLd = () => {
 	];
 };
 
-// Layout and pacing modelled on aina.com (main reference) and electronicmaterialsoffice.com.
+// Layout and pacing modelled on aina.com (current and Nov 2026 versions) and electronicmaterialsoffice.com.
+// Light sections (data-tone="light") come from the earlier aina layout.
 // The previous section components in src/kin/components/sections/ are no longer used here.
 const KinHome = () => (
 	<div className="kl">
@@ -52,9 +53,11 @@ const KinHome = () => (
 			<Shift />
 			<How />
 			<Modes />
+			<Chapters />
 			<Day />
 			<AppSection />
 			<Thesis />
+			<Quotes />
 			<Wall />
 			<Proof />
 			<Specs />

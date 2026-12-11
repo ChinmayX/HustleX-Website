@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
-import { dayCopy, howCopy, modesCopy } from "@/kin/content/landing";
+import { chaptersCopy, dayCopy, howCopy, modesCopy } from "@/kin/content/landing";
 
 import { Chip } from "./icons";
 
@@ -102,6 +102,126 @@ export const Modes = () => {
 				</div>
 			</div>
 		</section>
+	);
+};
+
+/* ── Chapters: a picker, then one feature per screen with Previous / Up next ── */
+
+export const Chapters = () => {
+	const ref = useRef<HTMLElement>(null);
+	const reduce = useReducedMotion();
+	const list = chaptersCopy.chapters;
+	const n = list.length;
+	const [active, setActive] = useState(0);
+	const [local, setLocal] = useState(0); // 0–1 progress inside the active chapter
+	const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+	useMotionValueEvent(scrollYProgress, "change", v => {
+		const f = Math.min(n - 0.0001, Math.max(0, v * n));
+		const i = Math.floor(f);
+		setActive(prev => (prev === i ? prev : i));
+		setLocal(f - i);
+	});
+
+	const go = (i: number) => {
+		const el = ref.current;
+		if (!el) return;
+		const top = el.getBoundingClientRect().top + window.scrollY;
+		const span = el.offsetHeight - window.innerHeight;
+		window.scrollTo({ top: top + span * ((i + 0.08) / n), behavior: "smooth" });
+	};
+
+	const c = list[active];
+	const words = c.text.split(" ");
+	const lit = reduce ? words.length : Math.round(Math.min(1, local / 0.7) * words.length);
+	const before = list.slice(0, active);
+	const after = list.slice(active + 1);
+
+	return (
+		<>
+			<section className="kl-picker kl-light" data-tone="light" aria-labelledby="kl-picker-title">
+				<div className="kl-wrap">
+					<p id="kl-picker-title">{chaptersCopy.pickerTitle}</p>
+					<ul>
+						{list.map((ch, i) => (
+							<li key={ch.name}>
+								<button type="button" onClick={() => go(i)}>
+									{ch.name}
+								</button>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+			<section ref={ref} className="kl-chapters kl-light" data-tone="light" style={{ height: `${n * 110}vh` }}>
+				<div className="kl-chapters-sticky">
+					<div className="kl-wrap kl-chapters-inner">
+						<nav className="kl-chapter-nav" aria-label={chaptersCopy.previous}>
+							{before.length > 0 && (
+								<>
+									<p>{chaptersCopy.previous}</p>
+									<ul>
+										{before.map(ch => (
+											<li key={ch.name}>
+												<button type="button" onClick={() => go(list.indexOf(ch))}>
+													{ch.name}
+												</button>
+											</li>
+										))}
+									</ul>
+								</>
+							)}
+						</nav>
+						<div className="kl-chapter-main">
+							<motion.div
+								key={c.name}
+								initial={reduce ? false : { opacity: 0, y: 14 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.5, ease: [0.2, 0.8, 0.1, 1] }}
+							>
+								<h2 className="kl-chapter-title">{c.name}</h2>
+								<p className="kl-chapter-text">
+									<b>{c.lead}</b>{" "}
+									{words.map((w, i) => (
+										<span key={i} style={{ color: i < lit ? "var(--kl-ink)" : undefined, transition: "color .25s" }}>
+											{w}{" "}
+										</span>
+									))}
+								</p>
+								<span className="kl-tag mt-6">{chaptersCopy.inDevelopment}</span>
+							</motion.div>
+							<motion.div
+								key={`${c.name}-chip`}
+								className="kl-chapter-chip"
+								aria-hidden
+								initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+								animate={{ opacity: 1, scale: 1 }}
+								transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0.8, 0.1, 1] }}
+							>
+								<Chip chip={c.chip} />
+								{c.chip.hint && <span className="kl-chip-hint">{c.chip.hint}</span>}
+							</motion.div>
+						</div>
+						<nav className="kl-chapter-nav" aria-label={chaptersCopy.upNext}>
+							{after.length > 0 && (
+								<>
+									<p>{chaptersCopy.upNext}</p>
+									<ul>
+										{after.map(ch => (
+											<li key={ch.name}>
+												<button type="button" onClick={() => go(list.indexOf(ch))}>
+													{ch.name}
+												</button>
+											</li>
+										))}
+									</ul>
+								</>
+							)}
+						</nav>
+					</div>
+				</div>
+			</section>
+		</>
 	);
 };
 

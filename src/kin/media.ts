@@ -226,11 +226,13 @@ const slots = {
 	"build-log-2": buildLog(),
 	"build-log-3": buildLog(),
 
-	// ── Landing page photography (fills its container) ──
-	"hero-photo": photo(
-		"Hero: a lifter at the bar, Kin seated on the sleeve, warm low light, centred subject (the KIN wordmark splits around it)",
-		"A lifter chalked up at a barbell with Kin clipped on",
-	),
+	// ── Landing page ──
+	"product-render": {
+		type: "image",
+		recommended: "Transparent PNG/WebP, ~1600×1200, pod at a three-quarter angle, soft contact shadow baked in",
+		description: "Kin product render on white (hero and pre-order). The KIN wordmark splits around it",
+		alt: "Kin, the clip-on strength tracker",
+	},
 	"mode-reps": photo("Mid-squat, Kin on the bar, left third kept dark for text", "A lifter mid-squat with Kin on the bar"),
 	"mode-speed": photo("Bench press lockout, motion in the bar, left third dark", "A bench press with Kin on the bar"),
 	"mode-depth": photo("Deadlift from the side, full range visible, left third dark", "A deadlift with Kin on the bar"),

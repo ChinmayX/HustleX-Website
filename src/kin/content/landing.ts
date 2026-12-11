@@ -15,7 +15,8 @@ const regular = formatINR(kinConfig.regularPrice);
 const ship = orTBA(kinConfig.shipWindow, "to be announced");
 
 export type ChipIcon = "rep" | "speed" | "depth" | "log" | "power" | "magnet" | "trend" | "done" | "fatigue";
-export type Chip = { icon: ChipIcon; label: string; value: string };
+/** `hint` is the small tag under a chip, e.g. "Tap Start". */
+export type Chip = { icon: ChipIcon; label: string; value: string; hint?: string };
 
 export const announce = {
 	text: `Founders batch: the first ${kinConfig.founderBatchSize} at ${founder}`,
@@ -39,15 +40,14 @@ export const navCopy = {
 export const heroCopy = {
 	/** Visually hidden h1 for search and screen readers. */
 	h1: "Kin: every rep, logged",
-	/** The spaced wordmark, split around the subject of the photo. */
+	/** The spaced wordmark, split around the product render. */
 	word: ["Kin", "Tracker"],
-	/** What it turns into as you scroll. */
-	tagline: ["Every rep", "Logged"],
-	slot: "hero-photo" as SlotId,
-	strip: ["Refundable reservation", "UPI & cards", "Made in Bengaluru", `Ships ${orTBA(kinConfig.shipWindow, "soon")}`],
+	slot: "product-render" as SlotId,
+	watch: "Watch the launch video",
 };
 
 export const filmCopy = {
+	id: "film",
 	slot: "hero-loop" as SlotId,
 	cta: "Watch the film",
 };
@@ -143,6 +143,46 @@ export const modesCopy = {
 	],
 };
 
+/** Light "chapters" after the modes: one feature per screen, Previous / Up next. */
+export const chaptersCopy = {
+	pickerTitle: "What do you want Kin to do for you?",
+	previous: "Previous",
+	upNext: "Up next",
+	inDevelopment: "In development",
+	chapters: [
+		{
+			name: "Auto-start",
+			lead: "Tap Start workout and",
+			text: "Kin wakes up. There are no buttons on it, so there's nothing to find, press or forget. It goes back to sleep when you're done.",
+			chip: { icon: "power", label: "Kin", value: "Waking up…", hint: "Tap Start" } as Chip,
+		},
+		{
+			name: "Live set",
+			lead: "Your phone shows the rep",
+			text: "you're on and how fast the bar moved, in type big enough to read from the bench. Or leave it in your bag; the set logs either way.",
+			chip: { icon: "rep", label: "Back squat", value: "Rep 6 of 8", hint: "Live" } as Chip,
+		},
+		{
+			name: "Fatigue",
+			lead: "Kin watches the bar slow down",
+			text: "across a set. When speed drops past the limit you picked, it tells you the set is done, before your form does.",
+			chip: { icon: "fatigue", label: "Bar speed", value: "−18% this set", hint: "Stop here" } as Chip,
+		},
+		{
+			name: "Reps in reserve",
+			lead: "An honest estimate of what",
+			text: "was left in the tank, worked out from how your last reps moved. No more guessing whether that was an RPE 8 or a 9.",
+			chip: { icon: "speed", label: "Reps in reserve", value: "About 2 left", hint: "Set 3" } as Chip,
+		},
+		{
+			name: "Progress",
+			lead: "Estimated max, volume and PRs,",
+			text: "built from sets you never had to type. See when you're getting stronger, and when it's time to back off.",
+			chip: { icon: "trend", label: "Estimated max", value: "+7.5 kg", hint: "6 weeks" } as Chip,
+		},
+	],
+};
+
 export const dayCopy = {
 	title: "How Kin fits into your session",
 	events: [
@@ -234,6 +274,24 @@ export const thesisCopy = {
 	],
 };
 
+/**
+ * Tester quotes. PLACEHOLDERS: replace with real quotes (with permission) from
+ * the first testers. While every quote is a placeholder, the section only shows
+ * in preview mode (NEXT_PUBLIC_SHOW_MEDIA_PLACEHOLDER_LABELS not "false").
+ */
+export const quotesCopy = {
+	eyebrow: "From the testers",
+	title: "The people who lifted with it first.",
+	featured: { quote: "Placeholder: the one line a tester said that sums Kin up.", name: "Tester name", placeholder: true },
+	quotes: [
+		{ quote: "Placeholder: a short reaction from a tester.", name: "Tester name", placeholder: true },
+		{ quote: "Placeholder: what changed in their sessions once they stopped typing sets.", name: "Tester name", placeholder: true },
+		{ quote: "Placeholder: something they noticed about bar speed they hadn't before.", name: "Tester name", placeholder: true },
+		{ quote: "Placeholder: a coach's view on using Kin with clients.", name: "Tester name", placeholder: true },
+		{ quote: "Placeholder: a one-liner.", name: "Tester name", placeholder: true },
+	],
+};
+
 export const wallCopy = {
 	title: ["Built in the open.", "Every test, posted."],
 	body: "What we're building, testing and breaking, as it happens. Placeholders until the first real updates land.",
@@ -270,11 +328,13 @@ export const specsCopy = {
 };
 
 export const preorderCopy = {
+	eyebrow: "Kin",
 	title: "Be one of the first to lift with Kin.",
+	slot: "product-render" as SlotId,
 	from: "From",
 	founder,
 	regular,
-	meta: [`Ships ${ship}`, `${reserve} refundable reservation`],
+	meta: [`Ships ${ship}`, `${reserve} reservation, refundable`],
 	tiers: [
 		{ name: "Founders", price: founder, note: `First ${kinConfig.founderBatchSize} units` },
 		{ name: "General", price: regular, note: "After the Founders batch" },
@@ -282,7 +342,7 @@ export const preorderCopy = {
 	now: "Now",
 	cta: "Pre-order",
 	updates: "Sign up for updates",
-	small: `Reserve for ${reserve} today and pay the balance of ${formatINR(balanceDue)} before shipping.`,
+	small: `Reserve for ${reserve} today, pay the balance of ${formatINR(balanceDue)} before shipping. UPI and cards. Made in Bengaluru.`,
 };
 
 export const footerCopy = {

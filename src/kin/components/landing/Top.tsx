@@ -17,11 +17,22 @@ import { KinMark } from "./icons";
 
 export const LandingNav = () => {
 	const [scrolled, setScrolled] = useState(false);
+	const [tone, setTone] = useState<"light" | "dark">("light");
 	const [open, setOpen] = useState(false);
 	const { open: openWaitlist } = useWaitlist();
 
 	useEffect(() => {
-		const on = () => setScrolled(window.scrollY > 24);
+		// The nearest [data-tone] under the nav decides its colours.
+		const on = () => {
+			setScrolled(window.scrollY > 24);
+			// Deepest [data-tone] element spanning the nav's line (DOM order: inner wins).
+			let t: string | undefined;
+			document.querySelectorAll<HTMLElement>("[data-tone]").forEach(el => {
+				const r = el.getBoundingClientRect();
+				if (r.top <= 40 && r.bottom > 40) t = el.dataset.tone;
+			});
+			setTone(t === "light" ? "light" : "dark");
+		};
 		on();
 		window.addEventListener("scroll", on, { passive: true });
 		return () => window.removeEventListener("scroll", on);
@@ -36,7 +47,7 @@ export const LandingNav = () => {
 					{announce.cta}
 				</KinLink>
 			</div>
-			<header className="kl-nav" data-scrolled={scrolled || open}>
+			<header className="kl-nav" data-scrolled={scrolled || open} data-tone={open ? "dark" : tone}>
 				<nav aria-label="Main" className="kl-wrap kl-nav-inner">
 					<KinLink href="/" aria-label={navCopy.home} className="kl-nav-logo">
 						<KinMark className="kl-nav-mark" />
@@ -112,43 +123,69 @@ export const LandingNav = () => {
 	);
 };
 
-/* ── Hero: full-bleed photo, spaced wordmark split around the subject ───── */
-
 const Spaced = ({ text }: { text: string }) => <span className="kl-wordmark">{text}</span>;
+
+/* ── Hero: white, product render in the middle, wordmark split around it ── */
 
 export const Hero = () => {
 	const ref = useRef<HTMLElement>(null);
 	const reduce = useReducedMotion();
 	const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-	const wordOpacity = useTransform(scrollYProgress, [0, 0.18, 0.28], [1, 1, 0]);
-	const tagOpacity = useTransform(scrollYProgress, [0.22, 0.34], [0, 1]);
-	const spread = useTransform(scrollYProgress, [0, 0.3], ["0%", "6%"]);
-	const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+	const spread = useTransform(scrollYProgress, [0, 0.6], [0, 60]);
+	const renderY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+	const film = media["hero-film"].asset;
+	const [open, setOpen] = useState(false);
+
+	const watch = () => {
+		trackUI("film_open", { position: "hero" });
+		if (film && film.kind === "video") setOpen(true);
+		else document.getElementById(filmCopy.id)?.scrollIntoView({ behavior: "smooth" });
+	};
 
 	return (
-		<section ref={ref} className="kl-hero" aria-labelledby="kl-h1">
-			<motion.div className="kl-hero-media" style={reduce ? undefined : { scale }}>
-				<MediaSlot id={heroCopy.slot} fill priority sizes="100vw" />
-			</motion.div>
+		<section ref={ref} className="kl-hero kl-light" data-tone="light" aria-labelledby="kl-h1">
 			<h1 id="kl-h1" className="sr-only">
 				{heroCopy.h1}
 			</h1>
-			<div className="kl-hero-words" aria-hidden>
-				<motion.div className="kl-hero-word" style={reduce ? undefined : { opacity: wordOpacity, paddingInline: spread }}>
-					<Spaced text={heroCopy.word[0]} />
-					<Spaced text={heroCopy.word[1]} />
-				</motion.div>
-				<motion.div className="kl-hero-word" style={{ opacity: reduce ? 0 : tagOpacity }}>
-					<Spaced text={heroCopy.tagline[0]} />
-					<Spaced text={heroCopy.tagline[1]} />
-				</motion.div>
+			<div className="w-full">
+				<div className="kl-hero-stage">
+					<motion.div className="kl-hero-word" aria-hidden style={reduce ? undefined : { paddingInline: spread }}>
+						<Spaced text={heroCopy.word[0]} />
+						<Spaced text={heroCopy.word[1]} />
+					</motion.div>
+					<motion.div className="kl-hero-render" style={reduce ? undefined : { y: renderY }}>
+						<MediaSlot id={heroCopy.slot} fill priority sizes="320px" />
+					</motion.div>
+				</div>
+				<div className="kl-hero-cta flex justify-center">
+					<button type="button" className="kl-watch" onClick={watch}>
+						<i aria-hidden>▶</i>
+						{heroCopy.watch}
+					</button>
+				</div>
 			</div>
-			<ul className="kl-hero-strip kl-mono" aria-label="Good to know">
-				{heroCopy.strip.map(s => (
-					<li key={s}>{s}</li>
-				))}
-			</ul>
+			{open && film && film.kind === "video" && <FilmDialog src={film.mp4} poster={film.poster} onClose={() => setOpen(false)} />}
 		</section>
+	);
+};
+
+const FilmDialog = ({ src, poster, onClose }: { src: string; poster: string; onClose: () => void }) => {
+	useEffect(() => {
+		const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+		document.addEventListener("keydown", onKey);
+		return () => document.removeEventListener("keydown", onKey);
+	}, [onClose]);
+	return (
+		<div
+			role="dialog"
+			aria-modal="true"
+			aria-label={filmCopy.cta}
+			className="fixed inset-0 z-[100] grid place-items-center bg-black/90 p-4"
+			onClick={onClose}
+		>
+			{/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+			<video src={src} poster={poster} controls autoPlay className="max-h-full max-w-full" onClick={e => e.stopPropagation()} />
+		</div>
 	);
 };
 
@@ -164,9 +201,13 @@ export const Film = () => {
 	const film = media["hero-film"].asset;
 
 	return (
-		<section ref={ref} className="kl-film" aria-label={filmCopy.cta}>
+		<section ref={ref} id={filmCopy.id} className="kl-film" data-tone="light" aria-label={filmCopy.cta}>
 			<div className="kl-film-sticky">
-				<motion.div className="kl-film-frame" style={reduce ? undefined : { scale, borderRadius: radius }}>
+				<motion.div
+					className="kl-film-frame"
+					data-tone="dark"
+					style={reduce ? undefined : { scale, borderRadius: radius }}
+				>
 					<MediaSlot id={filmCopy.slot} fill />
 					{film && film.kind === "video" && (
 						<button type="button" className="kl-film-btn" onClick={() => setOpen(true)}>
@@ -177,16 +218,7 @@ export const Film = () => {
 				</motion.div>
 			</div>
 			{open && film && film.kind === "video" && (
-				<div
-					role="dialog"
-					aria-modal="true"
-					aria-label={filmCopy.cta}
-					className="fixed inset-0 z-[100] grid place-items-center bg-black/90 p-4"
-					onClick={() => setOpen(false)}
-				>
-					{/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-					<video src={film.mp4} poster={film.poster} controls autoPlay className="max-h-full max-w-full" />
-				</div>
+				<FilmDialog src={film.mp4} poster={film.poster} onClose={() => setOpen(false)} />
 			)}
 		</section>
 	);
