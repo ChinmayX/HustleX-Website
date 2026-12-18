@@ -1287,8 +1287,8 @@
 	filter: blur(4px);
 }
 /* Pre-order pod: idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it
-   rises. The render is pod only (no baked shadow); --sh is where the shadow sits, as a share of the box
-   height, just under the pod. */
+   rises. The render (product-render_hero) is pod only, no baked shadow; the pod spans 9–85% of its 4:3
+   frame. --sh is where the shadow sits, as a share of the box height, just under the pod. */
 .kl-po-float {
 	position: absolute;
 	inset: 0;
@@ -1297,8 +1297,8 @@
 }
 .kl-po-shadow {
 	position: absolute;
-	left: 49%;
-	top: var(--sh, 64%);
+	left: 47.5%;
+	top: var(--sh, 79%);
 	width: 40%;
 	height: 7%;
 	translate: -50% -50%;
@@ -1574,8 +1574,8 @@
 		min-height: 0;
 		padding-block: 72px;
 	}
-	/* The pre-order render is 4:3 with the pod in its upper 7–64%. Keep it a little narrower than the
-	   column and give it room above and below; the empty bottom of the frame holds the shadow. */
+	/* The pre-order render is 4:3 with the pod filling 9–85% of its height. Keep it narrower than the
+	   column with room above and below; the frame's empty bottom holds the shadow. */
 	.kl-po-grid {
 		gap: 20px;
 	}
@@ -1584,11 +1584,11 @@
 		font-size: min(48px, 11.4vw);
 	}
 	.kl-po-grid > .kl-po-render {
-		--sh: 69%;
-		width: min(100%, 380px);
+		--sh: 89%;
+		width: min(84%, 320px);
 		aspect-ratio: 4 / 3;
 		justify-self: center;
-		margin-block: 8px -12%;
+		margin-block: 8px 4px;
 	}
 	.kl-po-body .kl-po-meta {
 		margin-top: 0;

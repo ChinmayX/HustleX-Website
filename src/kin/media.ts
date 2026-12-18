@@ -270,10 +270,10 @@ const slots = {
 	},
 	"product-render-preorder": {
 		type: "image",
-		recommended: "Transparent PNG/WebP, ~1600×1200, a second angle of the pod, pod only (no shadow)",
-		description: "Kin product render for the pre-order section. Pod only: the section draws its own shadow so the pod can float",
+		recommended: "Transparent PNG/WebP, ~1600×1200, pod only (no shadow)",
+		description: "Kin product render for the pre-order section: the hero still (product-render_hero). Pod only: the section draws its own shadow so the pod can float",
 		alt: "Kin, the clip-on strength tracker",
-		asset: render("product-render-preorder", "product-render_preorder-float"),
+		asset: render("product-render", "product-render_hero"),
 	},
 	"mode-reps": photo("Mid-squat, Kin on the bar, left third kept dark for text", "A lifter mid-squat with Kin on the bar"),
 	"mode-speed": photo("Bench press lockout, motion in the bar, left third dark", "A bench press with Kin on the bar"),
