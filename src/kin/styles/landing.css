@@ -263,6 +263,8 @@
    Desktop: bar-h 56, gap 8, join 14 thick. Phone: bar-h 52, gap 6, join 12 thick. */
 .kl-nav {
 	--bar: #000;
+	/* The menu pill's line (white at 13% over black), used for the outline of the whole bar. */
+	--ring: #212121;
 	--bar-h: 56px;
 	--gap: 8px;
 	--fr: 6.88px;
@@ -292,7 +294,6 @@
 	align-items: stretch;
 	height: var(--bar-h);
 	pointer-events: auto;
-	/* No outer outline: the only line is the menu's own inner outline (.kl-pill). Just a soft shadow. */
 	filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
 }
 .kl-seg {
@@ -303,16 +304,34 @@
 	padding: 6px;
 	background: var(--bar);
 	border-radius: 999px;
+	/* Outline of the whole bar, drawn inside each block, same as the menu pill's: 1 px, --ring. */
+	box-shadow: inset 0 0 0 1px var(--ring);
 }
+/* The joins sit above the blocks so the blocks' outlines stay open where they meet, and carry the same
+   1 px line along their curved edges. */
 .kl-neck {
+	position: relative;
+	z-index: 2;
 	flex: none;
 	width: var(--n-w);
 	margin-inline: var(--n-m);
 	background:
-		radial-gradient(circle var(--fr) at 50% var(--n-top), transparent calc(var(--fr) - 0.5px), var(--bar) var(--fr)) 0
-			var(--n-y) / 100% var(--n-h) no-repeat,
-		radial-gradient(circle var(--fr) at 50% var(--n-bot), transparent calc(var(--fr) - 0.5px), var(--bar) var(--fr)) 0
-			calc(var(--bar-h) / 2) / 100% var(--n-h) no-repeat;
+		radial-gradient(
+				circle var(--fr) at 50% var(--n-top),
+				transparent calc(var(--fr) - 0.5px),
+				var(--ring) var(--fr),
+				var(--ring) calc(var(--fr) + 1px),
+				var(--bar) calc(var(--fr) + 1.5px)
+			)
+			0 var(--n-y) / 100% var(--n-h) no-repeat,
+		radial-gradient(
+				circle var(--fr) at 50% var(--n-bot),
+				transparent calc(var(--fr) - 0.5px),
+				var(--ring) var(--fr),
+				var(--ring) calc(var(--fr) + 1px),
+				var(--bar) calc(var(--fr) + 1.5px)
+			)
+			0 calc(var(--bar-h) / 2) / 100% var(--n-h) no-repeat;
 }
 .kl-seg-logo {
 	justify-content: center;
