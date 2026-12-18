@@ -4,39 +4,36 @@ import { useEffect, useRef, useState } from "react";
 
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
+import { KinLogo } from "@/kin/components/KinLogo";
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
 import { KinLink } from "@/kin/components/ui";
 import { useWaitlist } from "@/kin/components/Waitlist";
-import { announce, filmCopy, heroCopy, navCopy, shiftCopy, statementCopy } from "@/kin/content/landing";
+import { announce, filmCopy, heroCopy, navCopy, statementCopy } from "@/kin/content/landing";
 import { trackUI } from "@/kin/lib/analytics";
 import { media } from "@/kin/media";
 
-import { KinMark } from "./icons";
-
 /* ── Announcement bar + nav ─────────────────────────────────────────────── */
 
+// The nav is one dark bar in three joined blocks: logo, links, pre-order. Small "necks"
+// (.kl-neck) join the blocks. On phones the links block becomes a Menu button that opens a panel.
 export const LandingNav = () => {
 	const [scrolled, setScrolled] = useState(false);
-	const [tone, setTone] = useState<"light" | "dark">("light");
 	const [open, setOpen] = useState(false);
 	const { open: openWaitlist } = useWaitlist();
 
 	useEffect(() => {
-		// The nearest [data-tone] under the nav decides its colours.
-		const on = () => {
-			setScrolled(window.scrollY > 24);
-			// Deepest [data-tone] element spanning the nav's line (DOM order: inner wins).
-			let t: string | undefined;
-			document.querySelectorAll<HTMLElement>("[data-tone]").forEach(el => {
-				const r = el.getBoundingClientRect();
-				if (r.top <= 40 && r.bottom > 40) t = el.dataset.tone;
-			});
-			setTone(t === "light" ? "light" : "dark");
-		};
+		const on = () => setScrolled(window.scrollY > 24);
 		on();
 		window.addEventListener("scroll", on, { passive: true });
 		return () => window.removeEventListener("scroll", on);
 	}, []);
+
+	useEffect(() => {
+		if (!open) return;
+		const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+		document.addEventListener("keydown", onKey);
+		return () => document.removeEventListener("keydown", onKey);
+	}, [open]);
 
 	return (
 		<>
@@ -47,41 +44,33 @@ export const LandingNav = () => {
 					{announce.cta}
 				</KinLink>
 			</div>
-			<header className="kl-nav" data-scrolled={scrolled || open} data-tone={open ? "dark" : tone}>
-				<nav aria-label="Main" className="kl-wrap kl-nav-inner">
-					<KinLink href="/" aria-label={navCopy.home} className="kl-nav-logo">
-						<KinMark className="kl-nav-mark" />
-						<span className="kl-wordmark !tracking-[0.5em]">Kin</span>
+			<header className="kl-nav" data-scrolled={scrolled}>
+				<nav aria-label="Main" className="kl-bar">
+					<KinLink href="/" aria-label={navCopy.home} className="kl-seg kl-seg-logo">
+						<KinLogo className="kl-nav-mark" title="" />
 					</KinLink>
-					<ul className="kl-nav-links">
-						{navCopy.links.map(l => (
-							<li key={l.href}>
-								<KinLink href={l.href} className="kl-link">
-									{l.label}
-								</KinLink>
-							</li>
-						))}
-					</ul>
-					<div className="kl-nav-right">
-						<button type="button" className="kl-link" onClick={() => openWaitlist("nav")}>
-							{navCopy.updates}
-						</button>
-						<KinLink
-							href="/pre-order"
-							className="kl-btn kl-btn-light"
-							onClick={() => trackUI("cta_reserve", { position: "nav" })}
-						>
-							{navCopy.preorder}
-						</KinLink>
+					<span className="kl-neck" aria-hidden />
+					<div className="kl-seg kl-seg-links">
+						<ul className="kl-pill">
+							{navCopy.links.map(l => (
+								<li key={l.href}>
+									<KinLink href={l.href} className="kl-pill-link">
+										{l.label}
+									</KinLink>
+								</li>
+							))}
+						</ul>
+					</div>
+					<div className="kl-seg kl-seg-menu">
 						<button
 							type="button"
-							className="kl-burger"
+							className="kl-pill kl-pill-menu"
 							aria-expanded={open}
 							aria-controls="kl-sheet"
-							aria-label={open ? navCopy.close : navCopy.menu}
 							onClick={() => setOpen(o => !o)}
 						>
-							<svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden>
+							<span>{open ? navCopy.close : navCopy.menu}</span>
+							<svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden>
 								{open ? (
 									<path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.4" />
 								) : (
@@ -89,6 +78,16 @@ export const LandingNav = () => {
 								)}
 							</svg>
 						</button>
+					</div>
+					<span className="kl-neck" aria-hidden />
+					<div className="kl-seg kl-seg-cta">
+						<KinLink
+							href="/pre-order"
+							className="kl-pill kl-pill-cta"
+							onClick={() => trackUI("cta_reserve", { position: "nav" })}
+						>
+							{navCopy.preorder}
+						</KinLink>
 					</div>
 				</nav>
 				<AnimatePresence>
@@ -136,10 +135,10 @@ export const Hero = () => {
 	const film = media["hero-film"].asset;
 	const [open, setOpen] = useState(false);
 
+	const hasFilm = film?.kind === "video";
 	const watch = () => {
 		trackUI("film_open", { position: "hero" });
-		if (film && film.kind === "video") setOpen(true);
-		else document.getElementById(filmCopy.id)?.scrollIntoView({ behavior: "smooth" });
+		setOpen(true);
 	};
 
 	return (
@@ -154,15 +153,22 @@ export const Hero = () => {
 						<Spaced text={heroCopy.word[1]} />
 					</motion.div>
 					<motion.div className="kl-hero-render" style={reduce ? undefined : { y: renderY }}>
-						<MediaSlot id={heroCopy.slot} fill priority sizes="320px" />
+						{/* Idle float: the pod bobs and tilts while its ground shadow tightens (CSS, kl-float). */}
+						<span className="kl-hero-shadow" aria-hidden />
+						<div className="kl-hero-float">
+							<MediaSlot id={heroCopy.slot} fill priority sizes="320px" />
+						</div>
 					</motion.div>
 				</div>
-				<div className="kl-hero-cta flex justify-center">
-					<button type="button" className="kl-watch" onClick={watch}>
-						<i aria-hidden>▶</i>
-						{heroCopy.watch}
-					</button>
-				</div>
+				{/* The launch-video button appears once media["hero-film"] has a video. */}
+				{hasFilm && (
+					<div className="kl-hero-cta flex justify-center">
+						<button type="button" className="kl-watch" onClick={watch}>
+							<i aria-hidden>▶</i>
+							{heroCopy.watch}
+						</button>
+					</div>
+				)}
 			</div>
 			{open && film && film.kind === "video" && <FilmDialog src={film.mp4} poster={film.poster} onClose={() => setOpen(false)} />}
 		</section>
@@ -189,41 +195,6 @@ const FilmDialog = ({ src, poster, onClose }: { src: string; poster: string; onC
 	);
 };
 
-/* ── Film: an inset frame that grows to full-bleed as you scroll ────────── */
-
-export const Film = () => {
-	const ref = useRef<HTMLElement>(null);
-	const reduce = useReducedMotion();
-	const [open, setOpen] = useState(false);
-	const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-	const scale = useTransform(scrollYProgress, [0, 0.55], [0.58, 1]);
-	const radius = useTransform(scrollYProgress, [0, 0.55], [10, 0]);
-	const film = media["hero-film"].asset;
-
-	return (
-		<section ref={ref} id={filmCopy.id} className="kl-film" data-tone="light" aria-label={filmCopy.cta}>
-			<div className="kl-film-sticky">
-				<motion.div
-					className="kl-film-frame"
-					data-tone="dark"
-					style={reduce ? undefined : { scale, borderRadius: radius }}
-				>
-					<MediaSlot id={filmCopy.slot} fill />
-					{film && film.kind === "video" && (
-						<button type="button" className="kl-film-btn" onClick={() => setOpen(true)}>
-							<i aria-hidden>▶</i>
-							{filmCopy.cta}
-						</button>
-					)}
-				</motion.div>
-			</div>
-			{open && film && film.kind === "video" && (
-				<FilmDialog src={film.mp4} poster={film.poster} onClose={() => setOpen(false)} />
-			)}
-		</section>
-	);
-};
-
 /* ── Statement: words light up one by one as you scroll ─────────────────── */
 
 const Word = ({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) => {
@@ -247,55 +218,6 @@ export const Statement = () => {
 								return <Word key={i} word={w} range={[start, start + 0.06]} progress={scrollYProgress} />;
 							})}
 				</p>
-			</div>
-		</section>
-	);
-};
-
-/* ── Shift: big staggered lines that slide in from alternating sides ────── */
-
-const ShiftLine = ({
-	text,
-	gradient,
-	i,
-	progress,
-}: {
-	text: string;
-	gradient?: boolean;
-	i: number;
-	progress: MotionValue<number>;
-}) => {
-	const dir = i % 2 === 0 ? -1 : 1;
-	const x = useTransform(progress, [0, 0.5], [`${dir * 14}%`, "0%"]);
-	const opacity = useTransform(progress, [0.05 + i * 0.05, 0.3 + i * 0.05], [0, 1]);
-	return (
-		<motion.span className={`kl-shift-line ${gradient ? "kl-grad" : ""}`} style={{ x, opacity }}>
-			{text}
-		</motion.span>
-	);
-};
-
-export const Shift = () => {
-	const ref = useRef<HTMLElement>(null);
-	const reduce = useReducedMotion();
-	const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-	return (
-		<section ref={ref} className="kl-shift">
-			<div className="kl-wrap">
-				<h2 className="kl-shift-lines">
-					{shiftCopy.lines.map((l, i) =>
-						reduce ? (
-							<span key={i} className={`kl-shift-line ${l.gradient ? "kl-grad" : ""}`}>
-								{l.text}
-							</span>
-						) : (
-							<ShiftLine key={i} i={i} text={l.text} gradient={l.gradient} progress={scrollYProgress} />
-						),
-					)}
-				</h2>
-				<div className="kl-shift-body">
-					<p className="kl-body !text-[15px]">{shiftCopy.body}</p>
-				</div>
 			</div>
 		</section>
 	);

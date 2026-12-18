@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { PhoneFrame } from "@/kin/components/PhoneFrame";
 import { appCopy, type AppScreen } from "@/kin/content/landing";
+import { media, type SlotId } from "@/kin/media";
 
 // The Kin app, drawn in code so the page shows real UI before screenshots exist.
 // Numbers are illustrative. Swap a screen for a recording later via a media slot.
@@ -161,6 +162,25 @@ const Progress = () => (
 
 const screens: Record<AppScreen, () => React.JSX.Element> = { live: Live, summary: Summary, history: History, progress: Progress };
 
+// A filled media slot (Figma export) replaces the coded screen.
+const slots: Record<AppScreen, SlotId> = {
+	live: "app-live-set",
+	summary: "app-set-summary",
+	history: "app-history",
+	progress: "app-progress",
+};
+
+const Shot = ({ id }: { id: SlotId }) => {
+	const a = media[id].asset;
+	if (!a || a.kind !== "image") return null;
+	return (
+		<div className="ka-shot">
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img src={a.src} width={a.width} height={a.height} alt={media[id].alt} loading="lazy" decoding="async" />
+		</div>
+	);
+};
+
 export const AppSection = () => {
 	const [active, setActive] = useState(0);
 	const tabs = appCopy.tabs;
@@ -183,7 +203,7 @@ export const AppSection = () => {
 							onClick={() => o !== "0" && o !== "far" && setActive(i)}
 						>
 							<PhoneFrame className="kl-app-phone">
-								<Screen />
+								{media[slots[t.key]].asset ? <Shot id={slots[t.key]} /> : <Screen />}
 							</PhoneFrame>
 						</div>
 					);

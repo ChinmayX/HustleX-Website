@@ -105,6 +105,7 @@ const slots = {
 	"logo-kin": {
 		type: "svg",
 		recommended: "SVG, single colour (currentColor), ~120×32",
+		// Supplied: inlined as components/KinLogo.tsx so it takes currentColor.
 		description: "Kin wordmark",
 		alt: "Kin",
 	},
@@ -151,6 +152,23 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		snapAt: 0.62,
 	},
+	// Snap loops from the Kin repo, software/design/renders (kin_loop.py): 120 frames, 30 fps, seamless.
+	"snap-barbell": {
+		type: "video loop",
+		aspect: { desktop: [1, 1] },
+		recommended: "1080×1080 MP4 (H.264) · 4 s seamless loop · < 1 MB · poster",
+		description: "Pod lifts off a barbell and snaps back into the V-groove",
+		alt: "Kin snapping onto a barbell",
+		asset: snap("snap-barbell"),
+	},
+	"snap-stack": {
+		type: "video loop",
+		aspect: { desktop: [1, 1] },
+		recommended: "1080×1080 MP4 (H.264) · 4 s seamless loop · < 1 MB · poster",
+		description: "Pod lifts off the top plate of a weight stack and snaps back",
+		alt: "Kin snapping onto a weight-stack plate",
+		asset: snap("snap-stack"),
+	},
 	"how-clip": {
 		type: "video loop",
 		aspect: { desktop: [1, 1] },
@@ -179,10 +197,11 @@ const slots = {
 	"widget-rir": widget("Reps-in-reserve widget: estimate updating"),
 	"widget-autolog": widget("Auto-logged set widget: set row sliding into the log"),
 	"widget-progress": widget("Progress widget: strength trend over weeks, PR marker"),
-	"app-live-set": phone("Live set view: reps and bar speed in real time"),
-	"app-set-summary": phone("Set summary the moment you rack it"),
-	"app-history": phone("Training history list"),
-	"app-progress": phone("Trends / progress charts"),
+	// Screens exported from Figma (HustleX file, page "Mobile KIN", section "Kin App Main"), 390 px wide.
+	"app-live-set": phone("Live set view: reps and bar speed in real time", screen("live-set", 1430)),
+	"app-set-summary": phone("Set summary the moment you rack it", screen("set-summary", 1225)),
+	"app-history": phone("Training history list", screen("history", 875)),
+	"app-progress": phone("Trends / progress charts", screen("progress", 1619)),
 	"app-machines": phone("Machine station picker, clip, go"),
 	"object-hero": {
 		type: "image",
@@ -190,10 +209,14 @@ const slots = {
 		recommended: "2520×1080 desktop + 1080×1350 mobile · AVIF + WebP + JPG",
 		description: "Hero render of the object",
 		alt: "Kin, the sensor pod",
+		asset: render("object-hero", "product-usbc"),
 	},
-	"object-detail-1": detail("Close-up: the faceted cover", "Kin's faceted cover"),
-	"object-detail-2": detail("Close-up: the V-groove", "Kin's V-shaped groove"),
-	"object-detail-3": detail("Close-up: USB-C port + lanyard tab", "Kin's USB-C port and lanyard tab"),
+	"object-detail-1": { ...detail("Close-up: the faceted cover", "Kin's faceted cover"), asset: render("object-detail-1", "product-top") },
+	"object-detail-2": { ...detail("Close-up: the V-groove", "Kin's V-shaped groove"), asset: render("object-detail-2", "product-groove") },
+	"object-detail-3": {
+		...detail("Close-up: USB-C port + lanyard tab", "Kin's USB-C port and lanyard tab"),
+		asset: render("object-detail-3", "product-usbc"),
+	},
 	"object-carry": {
 		type: "image / video",
 		aspect: { desktop: [16, 9] },
@@ -230,15 +253,39 @@ const slots = {
 	"product-render": {
 		type: "image",
 		recommended: "Transparent PNG/WebP, ~1600×1200, pod at a three-quarter angle, soft contact shadow baked in",
-		description: "Kin product render on white (hero and pre-order). The KIN wordmark splits around it",
+		description: "Kin product render on white (hero). The KIN wordmark splits around it",
 		alt: "Kin, the clip-on strength tracker",
+		asset: render("product-render", "product-render_hero"),
+	},
+	"product-render-preorder": {
+		type: "image",
+		recommended: "Transparent PNG/WebP, ~1600×1200, a second angle of the pod, soft contact shadow baked in",
+		description: "Kin product render for the pre-order section",
+		alt: "Kin, the clip-on strength tracker",
+		asset: render("product-render-preorder", "product-render_preorder"),
 	},
 	"mode-reps": photo("Mid-squat, Kin on the bar, left third kept dark for text", "A lifter mid-squat with Kin on the bar"),
 	"mode-speed": photo("Bench press lockout, motion in the bar, left third dark", "A bench press with Kin on the bar"),
 	"mode-depth": photo("Deadlift from the side, full range visible, left third dark", "A deadlift with Kin on the bar"),
 	"mode-log": photo("Racking the bar, phone on the bench showing the logged set", "Racking the bar with the logged set on a phone"),
 	"proof-results": photo("Chart of Kin vs encoder, or the team at the rig", "Kin accuracy testing", [16, 9]),
-	"footer-photo": photo("Kin on a keyring next to earbuds and a gym bag, close crop", "Kin on a keyring next to a gym bag"),
+	"footer-photo": {
+		...photo(
+			"Gym-bag flat lay on concrete, Kin on a folded towel in the middle",
+			"Kin on a folded towel next to a shaker, a phone, earbuds and a car key",
+		),
+		// Master and prompts: Kin repo software/design/photography/ (footer-gym-bag.jpg, 3196×1152)
+		asset: {
+			kind: "image",
+			src: "/kin/media/footer-photo/footer-photo-1600.jpg",
+			srcSet: {
+				avif: "/kin/media/footer-photo/footer-photo-800.avif 800w, /kin/media/footer-photo/footer-photo-1600.avif 1600w, /kin/media/footer-photo/footer-photo-2560.avif 2560w",
+				webp: "/kin/media/footer-photo/footer-photo-800.webp 800w, /kin/media/footer-photo/footer-photo-1600.webp 1600w, /kin/media/footer-photo/footer-photo-2560.webp 2560w",
+			},
+			width: 1600,
+			height: 577,
+		},
+	},
 	"preorder-thumb": {
 		type: "image",
 		aspect: { desktop: [1, 1] },
@@ -257,14 +304,20 @@ function widget(description: string): MediaSlotDef {
 	};
 }
 
-function phone(description: string): MediaSlotDef {
+function phone(description: string, asset?: ImageAsset): MediaSlotDef {
 	return {
 		type: "image / video",
 		aspect: { desktop: [9, 19.5] },
 		recommended: "1179×2556 screen recording (MP4) or PNG, no device frame",
 		description,
 		alt: description,
+		...(asset ? { asset } : {}),
 	};
+}
+
+/** Full-length app screen; taller than the phone, so it scrolls inside the frame. */
+function screen(name: string, height: number): ImageAsset {
+	return { kind: "image", src: `/kin/media/app/${name}.png`, width: 390, height };
 }
 
 function detail(description: string, alt: string): MediaSlotDef {
@@ -285,6 +338,23 @@ function photo(description: string, alt: string, ratio?: Ratio): MediaSlotDef {
 		description,
 		alt,
 	};
+}
+
+/** Blender render from Kin repo software/design/renders/out/white (2400×1800 transparent), resized to 800/1600 px. */
+function render(slot: string, name: string): ImageAsset {
+	const base = `/kin/media/${slot}/${name}`;
+	return {
+		kind: "image",
+		src: `${base}-1600.png`,
+		srcSet: { webp: `${base}-800.webp 800w, ${base}-1600.webp 1600w` },
+		width: 1600,
+		height: 1200,
+	};
+}
+
+function snap(slot: string): VideoAsset {
+	const base = `/kin/media/${slot}/${slot}`;
+	return { kind: "video", mp4: `${base}-1080.mp4`, poster: `${base}-poster.webp` };
 }
 
 function buildLog(): MediaSlotDef {

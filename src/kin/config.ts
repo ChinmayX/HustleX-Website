@@ -46,6 +46,13 @@ export const kinConfig = {
 	supportWhatsapp: process.env.NEXT_PUBLIC_KIN_SUPPORT_WHATSAPP || "", // E.164 digits, e.g. 9198xxxxxxxx
 	instagramUrl: "", // TODO handle
 	supportEmail: "", // TODO
+	/** Footer social buttons. HustleX's accounts until Kin has its own; a Kin Instagram above replaces HustleX's. */
+	socials: {
+		twitter: "https://twitter.com/hustlexclub",
+		instagram: "https://www.instagram.com/hustlex.club",
+		email: "cx@hustlex.club",
+		linkedin: "https://www.linkedin.com/company/hustlexclub",
+	},
 	supportPhone: "", // optional
 	businessHours: "Mon–Sat, 10am–7pm IST", // TODO confirm
 	appStoreUrl: "", // hide badge if empty

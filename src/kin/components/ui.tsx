@@ -2,8 +2,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import Link from "next/link";
 
+import { KinLogo } from "@/kin/components/KinLogo";
 import { kinPath } from "@/kin/config";
-import { media } from "@/kin/media";
 
 type ButtonVariant = "primary" | "ghost" | "ink";
 
@@ -116,18 +116,10 @@ export const Container = ({ children, className = "" }: { children: ReactNode; c
 	<div className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:px-8 ${className}`}>{children}</div>
 );
 
-/** Kin wordmark. Uses the logo-kin SVG once supplied; text wordmark until then. */
-export const Wordmark = ({ byline, className = "" }: { byline?: string; className?: string }) => {
-	const logo = media["logo-kin"].asset;
-	return (
-		<span className={`inline-flex items-baseline gap-2 ${className}`} data-media-slot="logo-kin">
-			{logo && logo.kind === "svg" ? (
-				// eslint-disable-next-line @next/next/no-img-element
-				<img src={logo.src} width={logo.width} height={logo.height} alt="Kin" className="h-6 w-auto" />
-			) : (
-				<span className="font-display font-bold text-[22px] tracking-[-0.06em] leading-none">kin</span>
-			)}
-			{byline && <span className="kin-label !text-[10px] text-kin-fg-3 normal-case tracking-[0.02em]">{byline}</span>}
-		</span>
-	);
-};
+/** Kin wordmark: the KIN logo plus an optional byline. */
+export const Wordmark = ({ byline, className = "" }: { byline?: string; className?: string }) => (
+	<span className={`inline-flex items-end gap-2 ${className}`}>
+		<KinLogo className="h-5 w-auto" />
+		{byline && <span className="kin-label !text-[10px] text-kin-fg-3 normal-case tracking-[0.02em]">{byline}</span>}
+	</span>
+);

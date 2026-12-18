@@ -1,7 +1,7 @@
 import { AppSection } from "@/kin/components/landing/AppSection";
-import { Faq, LandingFooter, Preorder, Proof, Quotes, Specs, Thesis, Wall } from "@/kin/components/landing/Bottom";
-import { Chapters, Day, How, Modes } from "@/kin/components/landing/Middle";
-import { Film, Hero, LandingNav, Shift, Statement } from "@/kin/components/landing/Top";
+import { Faq, LandingFooter, Preorder, Proof, Quotes, Specs, Thesis } from "@/kin/components/landing/Bottom";
+import { Fit, Modes } from "@/kin/components/landing/Middle";
+import { Hero, LandingNav, Statement } from "@/kin/components/landing/Top";
 import { kinConfig, kinUrl } from "@/kin/config";
 import { faq } from "@/kin/content/faq";
 import { seo } from "@/kin/content/home";
@@ -48,17 +48,12 @@ const KinHome = () => (
 		<LandingNav />
 		<main id="main">
 			<Hero />
-			<Film />
 			<Statement />
-			<Shift />
-			<How />
+			<Fit />
 			<Modes />
-			<Chapters />
-			<Day />
 			<AppSection />
 			<Thesis />
 			<Quotes />
-			<Wall />
 			<Proof />
 			<Specs />
 			<Preorder />

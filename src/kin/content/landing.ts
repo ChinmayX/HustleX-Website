@@ -26,7 +26,6 @@ export const announce = {
 export const navCopy = {
 	home: "Kin home",
 	links: [
-		{ label: "How it works", href: "/#how" },
 		{ label: "App", href: "/#app" },
 		{ label: "Specs", href: "/#specs" },
 		{ label: "FAQ", href: "/#faq" },
@@ -46,47 +45,31 @@ export const heroCopy = {
 	watch: "Watch the launch video",
 };
 
+/** Launch-film lightbox. The hero button only shows once media["hero-film"] has a video. */
 export const filmCopy = {
-	id: "film",
-	slot: "hero-loop" as SlotId,
 	cta: "Watch the film",
 };
 
 export const statementCopy =
 	"Kin is a small magnetic tracker that clips onto your bar and logs every set for you: reps, bar speed and range of motion, while you just lift.";
 
-export const shiftCopy = {
-	lines: [
-		{ text: "You came to lift," },
-		{ text: "not to type." },
-		{ text: "Welcome to the gym" },
-		{ text: "that logs itself.", gradient: true },
-	],
-	body: "Paper logs made training measurable. Apps made it portable. Kin makes it automatic: it clips on, it follows the bar, and the set is in your log before you've racked it.",
-};
-
-export const howCopy = {
+/** Bar or stack. Takes the #how anchor that the nav and footer "How it works" links point at. */
+export const fitCopy = {
 	id: "how",
-	title: "How Kin works",
-	body: "A motion sensor inside Kin follows the bar, and the app turns that motion into reps, speed and depth. There's nothing to press and nothing to type.",
-	steps: [
+	title: "On the bar or on the stack",
+	body: "Magnets and a V-groove seat Kin in a second. Lift it off when you're done; there's nothing to tighten.",
+	items: [
 		{
-			title: "Clip",
-			text: "Snap Kin onto the bar. Magnets and a V-groove seat it in a second.",
-			slot: "how-clip" as SlotId,
-			chip: { icon: "magnet", label: "Kin", value: "Connected" } as Chip,
+			label: "Barbell",
+			title: "Seats in the V-groove",
+			text: "Squat, bench, deadlift, press, rows. The groove centres Kin on the bar and the magnets hold it there.",
+			slot: "snap-barbell" as SlotId,
 		},
 		{
-			title: "Lift",
-			text: "Train the way you always do. Kin wakes when you start your workout in the app.",
-			slot: "how-lift" as SlotId,
-			chip: { icon: "rep", label: "Back squat", value: "Rep 5" } as Chip,
-		},
-		{
-			title: "Logged",
-			text: "Rack the bar. Reps, weight and bar speed are already in your log.",
-			slot: "how-logged" as SlotId,
-			chip: { icon: "log", label: "Logged", value: "8 reps · 100 kg" } as Chip,
+			label: "Weight stack",
+			title: "Sits on the top plate",
+			text: "Lat pulldown, cable rows, leg press, chest press. On a machine, Kin rides the stack the way it rides the bar.",
+			slot: "snap-stack" as SlotId,
 		},
 	],
 };
@@ -141,89 +124,6 @@ export const modesCopy = {
 			chip: { icon: "log", label: "Logged", value: "Back squat 4 × 8 · 100 kg" } as Chip,
 		},
 	],
-};
-
-/** Light "chapters" after the modes: one feature per screen, Previous / Up next. */
-export const chaptersCopy = {
-	pickerTitle: "What do you want Kin to do for you?",
-	previous: "Previous",
-	upNext: "Up next",
-	inDevelopment: "In development",
-	chapters: [
-		{
-			name: "Auto-start",
-			lead: "Tap Start workout and",
-			text: "Kin wakes up. There are no buttons on it, so there's nothing to find, press or forget. It goes back to sleep when you're done.",
-			chip: { icon: "power", label: "Kin", value: "Waking up…", hint: "Tap Start" } as Chip,
-		},
-		{
-			name: "Live set",
-			lead: "Your phone shows the rep",
-			text: "you're on and how fast the bar moved, in type big enough to read from the bench. Or leave it in your bag; the set logs either way.",
-			chip: { icon: "rep", label: "Back squat", value: "Rep 6 of 8", hint: "Live" } as Chip,
-		},
-		{
-			name: "Fatigue",
-			lead: "Kin watches the bar slow down",
-			text: "across a set. When speed drops past the limit you picked, it tells you the set is done, before your form does.",
-			chip: { icon: "fatigue", label: "Bar speed", value: "−18% this set", hint: "Stop here" } as Chip,
-		},
-		{
-			name: "Reps in reserve",
-			lead: "An honest estimate of what",
-			text: "was left in the tank, worked out from how your last reps moved. No more guessing whether that was an RPE 8 or a 9.",
-			chip: { icon: "speed", label: "Reps in reserve", value: "About 2 left", hint: "Set 3" } as Chip,
-		},
-		{
-			name: "Progress",
-			lead: "Estimated max, volume and PRs,",
-			text: "built from sets you never had to type. See when you're getting stronger, and when it's time to back off.",
-			chip: { icon: "trend", label: "Estimated max", value: "+7.5 kg", hint: "6 weeks" } as Chip,
-		},
-	],
-};
-
-export const dayCopy = {
-	title: "How Kin fits into your session",
-	events: [
-		{
-			time: "6:02",
-			ampm: "PM",
-			chip: { icon: "power", label: "Kin", value: "Start workout" } as Chip,
-			text: "Tap Start in the app. Kin wakes up; there are no buttons on it.",
-		},
-		{
-			time: "6:05",
-			ampm: "PM",
-			chip: { icon: "magnet", label: "Barbell", value: "Clipped on" } as Chip,
-			text: "Snap it onto the bar. The magnets seat it in the V-groove.",
-		},
-		{
-			time: "6:09",
-			ampm: "PM",
-			chip: { icon: "log", label: "Set 1", value: "8 reps · 100 kg" } as Chip,
-			text: "Rack the bar and the set is already in your log.",
-		},
-		{
-			time: "6:24",
-			ampm: "PM",
-			chip: { icon: "fatigue", label: "Bar speed", value: "−18% this set" } as Chip,
-			text: "The bar is slowing. Kin estimates one or two reps left in the tank.",
-		},
-		{
-			time: "6:48",
-			ampm: "PM",
-			chip: { icon: "done", label: "Session", value: "Summary ready" } as Chip,
-			text: "Unclip it and pocket it. Volume, top set and speed are waiting for you.",
-		},
-		{
-			time: "Six weeks",
-			ampm: "later",
-			chip: { icon: "trend", label: "Estimated max", value: "+7.5 kg" } as Chip,
-			text: "Your trend line, built from sets you never had to type.",
-		},
-	],
-	note: "Figures shown are illustrative.",
 };
 
 export type AppScreen = "live" | "summary" | "history" | "progress";
@@ -292,14 +192,6 @@ export const quotesCopy = {
 	],
 };
 
-export const wallCopy = {
-	title: ["Built in the open.", "Every test, posted."],
-	body: "What we're building, testing and breaking, as it happens. Placeholders until the first real updates land.",
-	author: "Kin",
-	handle: "Build log",
-	cta: "Follow the build",
-};
-
 export const proofCopy = {
 	label: "How we test",
 	cards: [
@@ -324,13 +216,13 @@ export const specsCopy = {
 	id: "specs",
 	title: "Tech specs",
 	intro: "Kin fits a motion sensor, a Bluetooth radio and a rechargeable battery into something the size of a key fob, with no buttons and nothing to snag on a bar.",
-	slot: "object-hero" as SlotId,
+	slot: "object-detail-1" as SlotId, // top-down render, read like a spec drawing
 };
 
 export const preorderCopy = {
 	eyebrow: "Kin",
 	title: "Be one of the first to lift with Kin.",
-	slot: "product-render" as SlotId,
+	slot: "product-render-preorder" as SlotId,
 	from: "From",
 	founder,
 	regular,
@@ -345,44 +237,23 @@ export const preorderCopy = {
 	small: `Reserve for ${reserve} today, pay the balance of ${formatINR(balanceDue)} before shipping. UPI and cards. Made in Bengaluru.`,
 };
 
+/** Footer, laid out like the HustleX site footer: brand block left, two columns of ↗ links right. */
 export const footerCopy = {
 	slot: "footer-photo" as SlotId,
-	columns: [
-		{
-			title: "Kin",
-			links: [
-				{ label: "Overview", href: "/" },
-				{ label: "Pre-order", href: "/pre-order" },
-				{ label: "Reservation status", href: "/pre-order/status" },
-			],
-		},
-		{
-			title: "Learn",
-			links: [
-				{ label: "How it works", href: "/#how" },
-				{ label: "App", href: "/#app" },
-				{ label: "Specs", href: "/#specs" },
-				{ label: "FAQ", href: "/#faq" },
-			],
-		},
-		{
-			title: "Company",
-			links: [
-				{ label: "About", href: "/about" },
-				{ label: "Contact", href: "/contact" },
-			],
-		},
-		{
-			title: "Help",
-			links: [
-				{ label: "Terms", href: "/legal/terms" },
-				{ label: "Privacy", href: "/legal/privacy" },
-				{ label: "Refunds", href: "/legal/refunds" },
-				{ label: "Shipping", href: "/legal/shipping" },
-			],
-		},
+	links: [
+		{ label: "Pre-order", href: "/pre-order" },
+		{ label: "Reservation status", href: "/pre-order/status" },
+		{ label: "How it works", href: "/#how" },
+		{ label: "Specs", href: "/#specs" },
+		{ label: "FAQ", href: "/#faq" },
+		{ label: "About", href: "/about" },
+		{ label: "Contact", href: "/contact" },
+		{ label: "Privacy policy", href: "/legal/privacy" },
+		{ label: "Terms", href: "/legal/terms" },
+		{ label: "Shipping policy", href: "/legal/shipping" },
+		{ label: "Refund policy", href: "/legal/refunds" },
 	],
-	writeTo: "Write to us",
 	updates: "Sign up for updates",
-	place: "Building from Bengaluru",
+	copyright: (year: number) => `© ${year} | Kin by ${kinConfig.parentBrand}`,
+	ownedBy: `${kinConfig.productName} is made by ${kinConfig.parentBrand}, a brand owned and operated by ${kinConfig.legalEntity}.`,
 };

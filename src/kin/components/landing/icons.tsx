@@ -131,11 +131,3 @@ export const specIcons: Record<string, ReactNode> = {
 		</S>
 	),
 };
-
-/** Kin glyph used next to the wordmark: a faceted pod outline. */
-export const KinMark = ({ className = "" }: { className?: string }) => (
-	<svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-		<path d="M8 2.5h9.5l2 2V18l-4 3.5H6.5l-2-2V6z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-		<path d="M9 9.5 12 13l3-3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-	</svg>
-);

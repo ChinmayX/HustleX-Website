@@ -1,17 +1,20 @@
 "use client";
 
+import { ArrowUpRight, Instagram, Linkedin, Mail, Twitter } from "iconoir-react";
+
 import { useOffer } from "@/kin/components/Counter";
+import { KinLogo } from "@/kin/components/KinLogo";
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
 import { KinLink } from "@/kin/components/ui";
 import { useWaitlist } from "@/kin/components/Waitlist";
 import { kinConfig, showPlaceholderLabels } from "@/kin/config";
-import { buildLog } from "@/kin/content/buildLog";
 import { faq } from "@/kin/content/faq";
-import { footerCopy, preorderCopy, proofCopy, quotesCopy, specsCopy, thesisCopy, wallCopy } from "@/kin/content/landing";
+import { footerCopy, preorderCopy, proofCopy, quotesCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
 import { specs } from "@/kin/content/specs";
 import { trackUI } from "@/kin/lib/analytics";
+import { company } from "@/shared/company";
 
-import { KinMark, specIcons } from "./icons";
+import { specIcons } from "./icons";
 
 /* ── Thesis: big statement, three ruled columns ────────────────────────── */
 
@@ -62,53 +65,6 @@ export const Quotes = () => {
 		</section>
 	);
 };
-
-/* ── Build wall: masonry of build-log posts ─────────────────────────────── */
-
-const fmtDate = (iso: string) =>
-	new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-
-export const Wall = () => (
-	<section className="kl-wall">
-		<div className="kl-wrap">
-			<header className="kl-wall-head">
-				<h2 className="kl-h2">
-					{wallCopy.title[0]} <span className="dim">{wallCopy.title[1]}</span>
-				</h2>
-				<p className="kl-body">{wallCopy.body}</p>
-			</header>
-			<div className="kl-masonry">
-				{buildLog.map((p, i) => (
-					<article key={p.title} className="kl-post">
-						<div className="kl-post-head">
-							<span className="kl-avatar">K</span>
-							<div>
-								<div className="kl-post-name">{wallCopy.author}</div>
-								<div className="kl-post-handle">{wallCopy.handle}</div>
-							</div>
-						</div>
-						<p className="kl-post-text">{p.title}</p>
-						{i % 2 === 0 && (
-							<div className="kl-post-media">
-								<MediaSlot id={p.slot} />
-							</div>
-						)}
-						<footer className="kl-post-foot">
-							<span>{fmtDate(p.date)}</span>
-							{p.href ? (
-								<a href={p.href} className="hover:text-white">
-									{wallCopy.cta} ↗
-								</a>
-							) : (
-								<span>{wallCopy.cta} ↗</span>
-							)}
-						</footer>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-);
 
 /* ── Proof: two articles side by side ───────────────────────────────────── */
 
@@ -254,7 +210,18 @@ export const Faq = () => (
 	</section>
 );
 
-/* ── Footer: photo band, mono link columns, centred mark ────────────────── */
+/* ── Footer: photo band, then the HustleX footer layout (brand block, ↗ link grid) ── */
+
+const footerSocials = () => {
+	const s = kinConfig.socials;
+	const email = kinConfig.supportEmail || s.email;
+	return [
+		{ label: "X (Twitter)", href: s.twitter, icon: <Twitter /> },
+		{ label: "Instagram", href: kinConfig.instagramUrl || s.instagram, icon: <Instagram /> },
+		{ label: "Email", href: `mailto:${email}`, icon: <Mail /> },
+		{ label: "LinkedIn", href: s.linkedin, icon: <Linkedin /> },
+	].filter(x => x.href && x.href !== "mailto:");
+};
 
 export const LandingFooter = () => {
 	const { open } = useWaitlist();
@@ -264,53 +231,42 @@ export const LandingFooter = () => {
 				<MediaSlot id={footerCopy.slot} fill sizes="100vw" />
 			</div>
 			<div className="kl-foot">
-				<div className="kl-wrap">
-					<div className="kl-foot-cols">
-						{footerCopy.columns.map(c => (
-							<div key={c.title}>
-								<h4>{c.title}</h4>
-								<ul>
-									{c.links.map(l => (
-										<li key={l.href}>
-											<KinLink href={l.href}>{l.label}</KinLink>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-						<div>
-							<h4>{footerCopy.writeTo}</h4>
-							<ul>
-								{kinConfig.supportEmail && (
-									<li>
-										<a href={`mailto:${kinConfig.supportEmail}`}>{kinConfig.supportEmail}</a>
-									</li>
-								)}
-								<li>
-									<button type="button" onClick={() => open("footer")}>
-										{footerCopy.updates}
-									</button>
+				<div className="kl-wrap kl-foot-grid">
+					<div className="kl-foot-brand">
+						<KinLogo className="h-10 w-auto text-white" />
+						<ul className="kl-foot-social">
+							{footerSocials().map(s => (
+								<li key={s.label}>
+									<a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+										{s.icon}
+									</a>
 								</li>
-							</ul>
-						</div>
-						{kinConfig.instagramUrl && (
-							<div className="flex items-start gap-4">
-								<a href={kinConfig.instagramUrl} className="kl-link" aria-label="Instagram">
-									Instagram ↗
-								</a>
-							</div>
-						)}
+							))}
+						</ul>
+						<p className="kl-foot-copy">{footerCopy.copyright(new Date().getFullYear())}</p>
+						<p className="kl-foot-small">{footerCopy.ownedBy}</p>
+						<p className="kl-foot-small">
+							{company.address.map(line => (
+								<span key={line}>{line}</span>
+							))}
+						</p>
 					</div>
-					<div className="kl-foot-base kl-mono !text-[10px]">
-						<span>
-							© {new Date().getFullYear()} {kinConfig.legalEntity}
-						</span>
-						<span className="flex items-center gap-2 text-white">
-							<KinMark className="w-4 h-4" />
-							<span className="kl-wordmark !tracking-[0.5em]">Kin</span>
-						</span>
-						<span>{footerCopy.place}</span>
-					</div>
+					<ul className="kl-foot-links">
+						{footerCopy.links.map(l => (
+							<li key={l.href}>
+								<KinLink href={l.href}>
+									<span>{l.label}</span>
+									<ArrowUpRight width={16} height={16} aria-hidden />
+								</KinLink>
+							</li>
+						))}
+						<li>
+							<button type="button" onClick={() => open("footer")}>
+								<span>{footerCopy.updates}</span>
+								<ArrowUpRight width={16} height={16} aria-hidden />
+							</button>
+						</li>
+					</ul>
 				</div>
 			</div>
 		</footer>
