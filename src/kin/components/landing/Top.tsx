@@ -18,7 +18,15 @@ const ANNOUNCE_KEY = "kin-announce-closed";
 
 // The nav is one dark bar in three joined blocks: logo, links, pre-order. Small "necks"
 // (.kl-neck) join the blocks. On phones the links block becomes a Menu button that opens a panel.
+// The header's entrance (CSS, keyed on data-intro) plays on a full page load only, not when
+// the visitor comes back to this page from another Kin page in the same visit.
+let navIntroPlayed = false;
+
 export const LandingNav = () => {
+	const [intro] = useState(() => !navIntroPlayed);
+	useEffect(() => {
+		navIntroPlayed = true;
+	}, []);
 	const [scrolled, setScrolled] = useState(false);
 	const [open, setOpen] = useState(false);
 	// Founders strip: dismissible, remembered on this device.
@@ -51,7 +59,7 @@ export const LandingNav = () => {
 	return (
 		<>
 			{announceOn && (
-				<div className="kl-announce">
+				<div className="kl-announce" data-intro={intro || undefined}>
 					<span className="kl-dot" aria-hidden />
 					<span>{announce.text}</span>
 					<KinLink href="/pre-order" onClick={() => trackUI("cta_reserve", { position: "announce" })}>
@@ -64,7 +72,12 @@ export const LandingNav = () => {
 					</button>
 				</div>
 			)}
-			<header className="kl-nav" data-scrolled={scrolled} data-announce={announceOn}>
+			<header
+				className="kl-nav"
+				data-scrolled={scrolled}
+				data-announce={announceOn}
+				data-intro={intro || undefined}
+			>
 				<nav aria-label="Main" className="kl-bar">
 					<KinLink href="/" aria-label={navCopy.home} className="kl-seg kl-seg-logo">
 						<KinLogo className="kl-nav-mark" title="" />
@@ -142,15 +155,12 @@ export const LandingNav = () => {
 	);
 };
 
-const Spaced = ({ text }: { text: string }) => <span className="kl-wordmark">{text}</span>;
-
-/* ── Hero: white, product render in the middle, wordmark split around it ── */
+/* ── Hero: the pod floating in the middle, headline bottom left ─────────── */
 
 export const Hero = () => {
 	const ref = useRef<HTMLElement>(null);
 	const reduce = useReducedMotion();
 	const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-	const spread = useTransform(scrollYProgress, [0, 0.6], [0, 60]);
 	const renderY = useTransform(scrollYProgress, [0, 1], [0, 80]);
 	const film = media["hero-film"].asset;
 	const [open, setOpen] = useState(false);
@@ -163,20 +173,13 @@ export const Hero = () => {
 
 	return (
 		<section ref={ref} className="kl-hero kl-light" data-tone="light" aria-labelledby="kl-h1">
-			<h1 id="kl-h1" className="sr-only">
-				{heroCopy.h1}
-			</h1>
-			<div className="w-full">
+			<div className="kl-hero-main w-full">
 				<div className="kl-hero-stage">
-					<motion.div className="kl-hero-word" aria-hidden style={reduce ? undefined : { paddingInline: spread }}>
-						<Spaced text={heroCopy.word[0]} />
-						<Spaced text={heroCopy.word[1]} />
-					</motion.div>
 					<motion.div className="kl-hero-render" style={reduce ? undefined : { y: renderY }}>
-						{/* Idle float: the pod bobs and tilts while its ground shadow tightens (CSS, kl-float). */}
-						<span className="kl-hero-shadow" aria-hidden />
-						<div className="kl-hero-float">
-							<MediaSlot id={heroCopy.slot} fill priority sizes="320px" />
+						{/* Idle float: the pod bobs and tilts while its shadow below tightens (CSS, kl-float). */}
+						<span className="kl-po-shadow kl-hero-shadow" aria-hidden />
+						<div className="kl-po-float">
+							<MediaSlot id={heroCopy.slot} fill priority sizes="(min-width: 960px) 640px, 90vw" />
 						</div>
 					</motion.div>
 				</div>
@@ -189,6 +192,12 @@ export const Hero = () => {
 						</button>
 					</div>
 				)}
+			</div>
+			<div className="kl-hero-copy">
+				<h1 id="kl-h1" className="kl-hero-h1">
+					{heroCopy.h1}
+				</h1>
+				<p className="kl-hero-line">{heroCopy.line}</p>
 			</div>
 			{open && film && film.kind === "video" && <FilmDialog src={film.mp4} poster={film.poster} onClose={() => setOpen(false)} />}
 		</section>

@@ -152,6 +152,17 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		snapAt: 0.62,
 	},
+	// Turntable from the Kin repo, software/design/renders (kin_turntable.py): one slow turn, 288 frames,
+	// 24 fps, seamless, lit like product-render_hero. MP4 over white; the transparent frames stay in the Kin repo.
+	// Shown as the Tech specs image (the slot keeps its first name).
+	"hero-turntable": {
+		type: "video loop",
+		aspect: { desktop: [1, 1] },
+		recommended: "960×960 MP4 (H.264) on white · 12 s seamless turn · < 1.5 MB · poster",
+		description: "The pod turning slowly in place, its facet edges catching the light",
+		alt: "Kin, the clip-on strength tracker, turning slowly",
+		asset: { kind: "video", mp4: "/kin/media/hero-turntable/hero-turntable-960.mp4", poster: "/kin/media/hero-turntable/hero-turntable-poster.webp" },
+	},
 	// Snap loops from the Kin repo, software/design/renders (kin_loop.py): 120 frames, 30 fps, seamless.
 	"snap-barbell": {
 		type: "video loop",
@@ -259,10 +270,10 @@ const slots = {
 	},
 	"product-render-preorder": {
 		type: "image",
-		recommended: "Transparent PNG/WebP, ~1600×1200, a second angle of the pod, soft contact shadow baked in",
-		description: "Kin product render for the pre-order section",
+		recommended: "Transparent PNG/WebP, ~1600×1200, pod only (no shadow)",
+		description: "Kin product render for the pre-order section: the hero still (product-render_hero). Pod only: the section draws its own shadow so the pod can float",
 		alt: "Kin, the clip-on strength tracker",
-		asset: render("product-render-preorder", "product-render_preorder"),
+		asset: render("product-render", "product-render_hero"),
 	},
 	"mode-reps": photo("Mid-squat, Kin on the bar, left third kept dark for text", "A lifter mid-squat with Kin on the bar"),
 	"mode-speed": photo("Bench press lockout, motion in the bar, left third dark", "A bench press with Kin on the bar"),

@@ -38,10 +38,11 @@ export const navCopy = {
 };
 
 export const heroCopy = {
-	/** Visually hidden h1 for search and screen readers. */
-	h1: "Kin: every rep, logged",
-	/** The spaced wordmark, split around the product render. */
-	word: ["Kin", "Tracker"],
+	/** The page's h1, bottom left. */
+	h1: "Every rep, logged.",
+	/** One supporting line, bottom right. Keep it to what the spec sheet backs. */
+	line: "Clips onto your bar or weight stack and logs every set for you.",
+	/** The pod turning slowly in place (turntable loop). */
 	slot: "product-render" as SlotId,
 	watch: "Watch the launch video",
 };
@@ -175,29 +176,11 @@ export const thesisCopy = {
 	],
 };
 
-/**
- * Tester quotes. PLACEHOLDERS: replace with real quotes (with permission) from
- * the first testers. While every quote is a placeholder, the section only shows
- * in preview mode (NEXT_PUBLIC_SHOW_MEDIA_PLACEHOLDER_LABELS not "false").
- */
-export const quotesCopy = {
-	eyebrow: "From the testers",
-	title: "The people who lifted with it first.",
-	featured: { quote: "Placeholder: the one line a tester said that sums Kin up.", name: "Tester name", placeholder: true },
-	quotes: [
-		{ quote: "Placeholder: a short reaction from a tester.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: what changed in their sessions once they stopped typing sets.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: something they noticed about bar speed they hadn't before.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: a coach's view on using Kin with clients.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: a one-liner.", name: "Tester name", placeholder: true },
-	],
-};
-
 export const specsCopy = {
 	id: "specs",
 	title: "Tech specs",
 	intro: "Kin fits a motion sensor, a Bluetooth radio and a rechargeable battery into something the size of a key fob, with no buttons and nothing to snag on a bar.",
-	slot: "object-detail-1" as SlotId, // top-down render, read like a spec drawing
+	slot: "hero-turntable" as SlotId, // the pod turning slowly, so every side is seen
 };
 
 export const preorderCopy = {

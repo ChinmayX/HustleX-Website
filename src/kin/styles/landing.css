@@ -210,8 +210,11 @@
 
 /* ── Announcement bar + nav ───────────────────────────────────────────────── */
 
+/* Sits over the top of the hero rather than pushing the page down, so it can arrive late
+   (see the entrance below) without leaving a dark gap above the header first. */
 .kl-announce {
-	position: relative;
+	position: absolute;
+	inset: 0 0 auto;
 	padding-inline: 40px;
 	z-index: 60;
 	display: flex;
@@ -260,7 +263,8 @@
    Desktop: bar-h 56, gap 8, join 14 thick. Phone: bar-h 52, gap 6, join 12 thick. */
 .kl-nav {
 	--bar: #000;
-	--edge: #3a3a38;
+	/* The menu pill's line (white at 13% over black), used for the outline of the whole bar. */
+	--ring: #212121;
 	--bar-h: 56px;
 	--gap: 8px;
 	--fr: 6.88px;
@@ -290,9 +294,7 @@
 	align-items: stretch;
 	height: var(--bar-h);
 	pointer-events: auto;
-	/* Four 1px hard shadows make a grey outline that follows the joined shape. */
-	filter: drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge))
-		drop-shadow(0 -1px 0 var(--edge)) drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
+	filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
 }
 .kl-seg {
 	position: relative;
@@ -302,16 +304,34 @@
 	padding: 6px;
 	background: var(--bar);
 	border-radius: 999px;
+	/* Outline of the whole bar, drawn inside each block, same as the menu pill's: 1 px, --ring. */
+	box-shadow: inset 0 0 0 1px var(--ring);
 }
+/* The joins sit above the blocks so the blocks' outlines stay open where they meet, and carry the same
+   1 px line along their curved edges. */
 .kl-neck {
+	position: relative;
+	z-index: 2;
 	flex: none;
 	width: var(--n-w);
 	margin-inline: var(--n-m);
 	background:
-		radial-gradient(circle var(--fr) at 50% var(--n-top), transparent calc(var(--fr) - 0.5px), var(--bar) var(--fr)) 0
-			var(--n-y) / 100% var(--n-h) no-repeat,
-		radial-gradient(circle var(--fr) at 50% var(--n-bot), transparent calc(var(--fr) - 0.5px), var(--bar) var(--fr)) 0
-			calc(var(--bar-h) / 2) / 100% var(--n-h) no-repeat;
+		radial-gradient(
+				circle var(--fr) at 50% var(--n-top),
+				transparent calc(var(--fr) - 0.5px),
+				var(--ring) var(--fr),
+				var(--ring) calc(var(--fr) + 1px),
+				var(--bar) calc(var(--fr) + 1.5px)
+			)
+			0 var(--n-y) / 100% var(--n-h) no-repeat,
+		radial-gradient(
+				circle var(--fr) at 50% var(--n-bot),
+				transparent calc(var(--fr) - 0.5px),
+				var(--ring) var(--fr),
+				var(--ring) calc(var(--fr) + 1px),
+				var(--bar) calc(var(--fr) + 1.5px)
+			)
+			0 calc(var(--bar-h) / 2) / 100% var(--n-h) no-repeat;
 }
 .kl-seg-logo {
 	justify-content: center;
@@ -420,6 +440,79 @@
 		padding: 0 18px;
 	}
 }
+/* Entrance, once per page load (data-intro, see LandingNav): the logo and Pre-order blocks
+   drop in, the middle block opens out from its centre, the joins close the gaps, then the
+   links fade in one by one. About 0.9 s. At 2 s the whole founders strip drops in from above
+   the window; it overlays the hero, so nothing else moves. Pure CSS so it
+   starts on first paint, and skipped entirely when the visitor asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.kl-announce[data-intro] {
+		animation: kl-announce-in 0.5s var(--kl-ease) 2s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-logo,
+	.kl-nav[data-intro] .kl-seg-cta {
+		animation: kl-nav-drop 0.5s var(--kl-ease) 0.1s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-cta {
+		animation-delay: 0.16s;
+	}
+	.kl-nav[data-intro] .kl-seg-links,
+	.kl-nav[data-intro] .kl-seg-menu {
+		animation: kl-nav-open 0.55s var(--kl-ease) 0.3s backwards;
+	}
+	.kl-nav[data-intro] .kl-neck {
+		animation: kl-nav-fade 0.2s ease-out 0.68s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-links li,
+	.kl-nav[data-intro] .kl-pill-menu > * {
+		animation: kl-nav-rise 0.35s var(--kl-ease) 0.55s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-links li:nth-child(2),
+	.kl-nav[data-intro] .kl-pill-menu > :nth-child(2) {
+		animation-delay: 0.62s;
+	}
+	.kl-nav[data-intro] .kl-seg-links li:nth-child(3) {
+		animation-delay: 0.69s;
+	}
+	.kl-nav[data-intro] .kl-seg-links li:nth-child(n + 4) {
+		animation-delay: 0.76s;
+	}
+}
+@keyframes kl-nav-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+}
+@keyframes kl-nav-open {
+	from {
+		clip-path: inset(0 calc(50% - var(--bar-h) / 2) round 999px);
+		opacity: 0;
+	}
+	30% {
+		opacity: 1;
+	}
+	to {
+		clip-path: inset(0 0 round 999px);
+	}
+}
+@keyframes kl-announce-in {
+	from {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+}
+@keyframes kl-nav-fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes kl-nav-rise {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
 .kl-sheet {
 	width: 100%;
 	max-width: 520px;
@@ -427,8 +520,9 @@
 	padding: 10px 22px 16px;
 	background: var(--bar);
 	border-radius: 26px;
+	/* Same inner outline as the menu pill. */
 	box-shadow:
-		0 0 0 1px var(--edge),
+		inset 0 0 0 1px rgb(255 255 255 / 0.13),
 		0 16px 40px rgb(0 0 0 / 0.22);
 	pointer-events: auto;
 }
@@ -883,15 +977,25 @@
 .kl-specs-hero {
 	position: relative;
 	min-height: 360px;
-	background: #e9e8e4;
+	/* White: the turntable loop is rendered over white. */
+	background: #fff;
 	color: #b9b7b0;
 	overflow: hidden;
 }
+.kl-specs-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+}
+.kl-specs-title .kl-tag {
+	letter-spacing: 0.04em;
+}
 .kl-spec {
-	padding: 28px 22px 30px;
+	padding: 26px 22px 28px;
 	border-bottom: 1px solid var(--kin-line);
 	border-right: 1px solid var(--kin-line);
-	min-height: 180px;
+	min-height: 150px;
 }
 .kl-spec svg {
 	width: 20px;
@@ -1149,7 +1253,7 @@
 
 .kl-hero {
 	position: relative;
-	height: calc(100svh - 32px);
+	height: 100svh;
 	min-height: 600px;
 	display: grid;
 	place-items: center;
@@ -1161,45 +1265,66 @@
 	place-items: center;
 	width: 100%;
 }
-.kl-hero-word {
-	position: absolute;
-	inset-inline: 0;
-	top: 50%;
-	translate: 0 -50%;
-	display: flex;
-	justify-content: space-between;
-	width: min(82vw, 1180px);
-	margin-inline: auto;
-	font-size: clamp(16px, 1.9vw, 28px);
-	pointer-events: none;
-}
-.kl-hero-word .kl-wordmark {
-	color: #1f1f1e;
-	font-family: var(--ff-text), system-ui, sans-serif;
-	font-weight: 300;
-	letter-spacing: 0.9em;
-}
 .kl-hero-render {
 	position: relative;
-	width: clamp(200px, 22vw, 320px);
-	aspect-ratio: 1;
+	width: clamp(320px, 44vw, 640px);
+	aspect-ratio: 4 / 3;
 }
-/* Idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it rises. */
-.kl-hero-float {
+.kl-hero-main {
+	position: relative;
+	z-index: 1;
+}
+/* Same shadow as the pre-order pod, sat under the hero still. */
+.kl-hero-shadow {
+	--sh: 80%;
+}
+
+/* Headline bottom left, one line bottom right. */
+.kl-hero-copy {
+	position: absolute;
+	z-index: 1;
+	inset-inline: var(--kl-gutter);
+	bottom: clamp(28px, 5vh, 56px);
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 32px;
+	pointer-events: none;
+}
+.kl-hero-h1 {
+	margin: 0;
+	font-family: var(--ff-display), system-ui, sans-serif;
+	font-weight: 300;
+	font-size: clamp(44px, 6.2vw, 96px);
+	line-height: 0.98;
+	letter-spacing: -0.045em;
+	color: #111;
+}
+.kl-hero-line {
+	max-width: 30ch;
+	margin: 0 0 0.5em;
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--kl-ink-2);
+}
+/* Pre-order pod: idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it
+   rises. The render (product-render_hero) is pod only, no baked shadow; the pod spans 9–85% of its 4:3
+   frame. --sh is where the shadow sits, as a share of the box height, just under the pod. */
+.kl-po-float {
 	position: absolute;
 	inset: 0;
 	animation: kl-float 6s ease-in-out infinite;
 	will-change: transform;
 }
-.kl-hero-shadow {
+.kl-po-shadow {
 	position: absolute;
-	left: 50%;
-	bottom: 15%;
-	width: 56%;
-	height: 9%;
-	translate: -50% 0;
+	left: 47.5%;
+	top: var(--sh, 79%);
+	width: 40%;
+	height: 7%;
+	translate: -50% -50%;
 	border-radius: 50%;
-	background: radial-gradient(closest-side, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0));
+	background: radial-gradient(closest-side, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0));
 	filter: blur(4px);
 	animation: kl-float-shadow 6s ease-in-out infinite;
 }
@@ -1224,8 +1349,8 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.kl-hero-float,
-	.kl-hero-shadow {
+	.kl-po-float,
+	.kl-po-shadow {
 		animation: none;
 	}
 }
@@ -1270,11 +1395,19 @@
 	margin-top: clamp(40px, 6vh, 72px);
 }
 @media (max-width: 640px) {
-	.kl-hero-word {
-		width: calc(100vw - 2 * var(--kl-gutter));
-		top: auto;
-		bottom: -56px;
-		translate: none;
+	.kl-hero-stage {
+		translate: 0 -6svh;
+	}
+	.kl-hero-render {
+		width: min(92vw, 420px);
+	}
+	.kl-hero-copy {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+	.kl-hero-line {
+		margin: 0;
 	}
 	.kl-hero-cta {
 		margin-top: 112px;
@@ -1337,84 +1470,6 @@
 	color: var(--kl-ink-2);
 }
 
-/* ── Tester quotes ────────────────────────────────────────────────────── */
-
-.kl-quotes {
-	padding-block: clamp(72px, 8vw, 120px) clamp(96px, 10vw, 150px);
-}
-.kl-quotes-head {
-	display: grid;
-	gap: 32px;
-	margin-bottom: clamp(56px, 7vw, 88px);
-}
-@media (min-width: 900px) {
-	.kl-quotes-head {
-		grid-template-columns: 5fr 7fr;
-		gap: 64px;
-	}
-}
-.kl-quotes-title {
-	font-family: var(--ff-display), system-ui, sans-serif;
-	font-weight: 300;
-	color: var(--kl-ink);
-	font-size: clamp(40px, 4.6vw, 68px);
-	line-height: 1.04;
-	letter-spacing: -0.045em;
-	max-width: 9em;
-}
-.kl-quote-featured blockquote {
-	font-family: var(--ff-display), system-ui, sans-serif;
-	font-weight: 300;
-	color: var(--kl-ink);
-	font-size: clamp(22px, 2.2vw, 32px);
-	line-height: 1.3;
-	letter-spacing: -0.02em;
-	text-indent: -0.4em;
-}
-.kl-quote-name {
-	font-family: var(--ff-mono), ui-monospace, monospace;
-	font-size: 11px;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--kl-ink-3);
-}
-.kl-quote-featured .kl-quote-name {
-	margin-top: 22px;
-}
-.kl-quote-grid {
-	display: grid;
-	grid-template-columns: 1fr;
-	border: 1px solid var(--kl-rule);
-}
-@media (min-width: 640px) {
-	.kl-quote-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-@media (min-width: 1100px) {
-	.kl-quote-grid {
-		grid-template-columns: repeat(5, 1fr);
-	}
-}
-.kl-quote-card {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 40px;
-	min-height: 260px;
-	padding: 34px 24px 30px;
-	margin: 0 -1px -1px 0;
-	border-right: 1px solid var(--kl-rule);
-	border-bottom: 1px solid var(--kl-rule);
-}
-.kl-quote-card blockquote {
-	color: var(--kl-ink);
-	font-size: 15px;
-	line-height: 1.55;
-	font-weight: 300;
-	text-indent: -0.35em;
-}
-
 /* ── Pre-order: copy and stacked tiers left, render right ─────────────── */
 
 .kl-po {
@@ -1462,17 +1517,21 @@
 		min-height: 0;
 		padding-block: 72px;
 	}
-	/* The pre-order render is 4:3 with the pod in its upper middle (shadow down to ~69% of the
-	   height). Show it wider than the column so the pod reads large, centred, and pull the
-	   heading and prices in over its empty top and bottom. Vertical % margins use the width. */
+	/* The pre-order render is 4:3 with the pod filling 9–85% of its height. Keep it narrower than the
+	   column with room above and below; the frame's empty bottom holds the shadow. */
+	.kl-po-grid {
+		gap: 20px;
+	}
+	/* Two lines on a 375 px phone: "Be one of the first / to lift with Kin." */
+	.kl-po-head .kl-po-title {
+		font-size: min(48px, 11.4vw);
+	}
 	.kl-po-grid > .kl-po-render {
-		--w: min(150%, 520px);
-		width: var(--w);
+		--sh: 89%;
+		width: min(84%, 320px);
 		aspect-ratio: 4 / 3;
-		justify-self: start;
-		margin-left: calc((100% - var(--w)) / 2);
-		margin-top: calc(var(--w) * -0.03);
-		margin-bottom: calc(var(--w) * -0.2);
+		justify-self: center;
+		margin-block: 8px 4px;
 	}
 	.kl-po-body .kl-po-meta {
 		margin-top: 0;
@@ -1608,11 +1667,9 @@
 /* Transparent product renders: show the whole pod, never crop. */
 .kl-hero-render img,
 .kl-po-render img,
-.kl-specs-hero img {
+.kl-specs-hero img,
+.kl-specs-hero video {
 	object-fit: contain;
-}
-.kl-specs-hero img {
-	padding: 6%;
 }
 /* Figma screens are taller than the phone: scroll inside the frame. */
 .ka-shot {
