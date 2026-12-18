@@ -212,6 +212,7 @@
 
 .kl-announce {
 	position: relative;
+	padding-inline: 40px;
 	z-index: 60;
 	display: flex;
 	align-items: center;
@@ -222,6 +223,21 @@
 	color: rgb(255 255 255 / 0.78);
 	background: #000;
 	border-bottom: 1px solid var(--kin-line);
+}
+.kl-announce-x {
+	position: absolute;
+	right: 8px;
+	top: 50%;
+	translate: 0 -50%;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	color: rgb(255 255 255 / 0.6);
+	transition: color 0.2s;
+}
+.kl-announce-x:hover {
+	color: #fff;
 }
 .kl-announce a {
 	color: #fff;
@@ -265,7 +281,8 @@
 	pointer-events: none;
 	transition: top 0.3s var(--kl-ease);
 }
-.kl-nav[data-scrolled="true"] {
+.kl-nav[data-scrolled="true"],
+.kl-nav[data-announce="false"] {
 	top: 12px;
 }
 .kl-bar {
@@ -811,51 +828,6 @@
 	font-weight: 600;
 }
 
-/* ── Proof (two articles side by side) ───────────────────────────────────── */
-
-.kl-proof {
-	padding-block: clamp(60px, 8vw, 110px);
-	border-top: 1px solid var(--kin-line);
-}
-.kl-proof-grid {
-	display: grid;
-	border-block: 1px solid var(--kin-line);
-}
-@media (min-width: 900px) {
-	.kl-proof-grid {
-		grid-template-columns: 1fr 1fr;
-	}
-	.kl-proof-grid > :first-child {
-		border-right: 1px solid var(--kin-line);
-	}
-}
-.kl-proof-card {
-	padding: clamp(20px, 3vw, 40px);
-	display: flex;
-	flex-direction: column;
-}
-.kl-proof-card .kl-media {
-	aspect-ratio: 16 / 9;
-	border-radius: 2px;
-	overflow: hidden;
-	margin-bottom: 24px;
-	position: relative;
-	color: #3a3833;
-}
-.kl-proof-card h3 {
-	font-family: var(--ff-display), system-ui, sans-serif;
-	font-weight: 300;
-	color: #fff;
-	font-size: clamp(24px, 2.3vw, 34px);
-	line-height: 1.12;
-	letter-spacing: -0.03em;
-	max-width: 18ch;
-	margin: 14px 0 40px;
-}
-.kl-proof-card footer {
-	margin-top: auto;
-}
-
 /* ── Specs ────────────────────────────────────────────────────────────────── */
 
 .kl-specs {
@@ -867,12 +839,36 @@
 }
 .kl-specs-grid {
 	display: grid;
-	grid-template-columns: 1fr;
+	grid-template-columns: repeat(2, 1fr);
 	border-top: 1px solid var(--kin-line);
 }
-@media (min-width: 640px) {
-	.kl-specs-grid {
-		grid-template-columns: repeat(2, 1fr);
+/* Phone and tablet: image full width, specs in two columns; right-column cells drop their right rule,
+   and an odd last spec spans both columns. (The image is child 1, so specs in the right column are odd.) */
+@media (max-width: 999px) {
+	.kl-specs-hero {
+		grid-column: 1 / -1;
+	}
+	.kl-spec:nth-child(odd) {
+		border-right: 0;
+	}
+	.kl-spec:last-child:nth-child(even) {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 639px) {
+	.kl-specs-hero {
+		min-height: 260px;
+	}
+	.kl-spec {
+		padding: 20px 14px 22px;
+		min-height: 0;
+	}
+	.kl-spec svg {
+		margin-bottom: 14px;
+	}
+	.kl-spec h3 {
+		flex-wrap: wrap;
+		gap: 4px 8px;
 	}
 }
 @media (min-width: 1000px) {
@@ -1427,14 +1423,52 @@
 	align-items: center;
 	padding-block: 120px;
 }
+/* Phone: heading, render, then price and tiers. Desktop: heading and details left, render right. */
 .kl-po-grid {
 	display: grid;
-	gap: 56px;
-	align-items: center;
+	grid-template-areas: "head" "render" "body";
+	gap: 12px;
+}
+.kl-po-head {
+	grid-area: head;
+}
+.kl-po-body {
+	grid-area: body;
+}
+.kl-po-grid > .kl-po-render {
+	grid-area: render;
 }
 @media (min-width: 960px) {
 	.kl-po-grid {
 		grid-template-columns: 1fr 1fr;
+		grid-template-areas: "head render" "body render";
+		grid-template-rows: auto auto;
+		column-gap: 56px;
+		row-gap: 0;
+		align-content: center;
+	}
+	.kl-po-head {
+		align-self: end;
+	}
+	.kl-po-body {
+		align-self: start;
+	}
+	.kl-po-grid > .kl-po-render {
+		align-self: center;
+	}
+}
+@media (max-width: 959px) {
+	.kl-po {
+		min-height: 0;
+		padding-block: 72px;
+	}
+	.kl-po-grid > .kl-po-render {
+		/* The render has transparent space around the pod; pull the text in over it. */
+		width: min(80%, 320px);
+		margin-block: -40px -28px;
+	}
+	.kl-po-body .kl-po-meta {
+		margin-top: 0;
 	}
 }
 .kl-po-title {

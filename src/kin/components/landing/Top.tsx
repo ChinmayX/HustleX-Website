@@ -14,12 +14,25 @@ import { media } from "@/kin/media";
 
 /* ── Announcement bar + nav ─────────────────────────────────────────────── */
 
+const ANNOUNCE_KEY = "kin-announce-closed";
+
 // The nav is one dark bar in three joined blocks: logo, links, pre-order. Small "necks"
 // (.kl-neck) join the blocks. On phones the links block becomes a Menu button that opens a panel.
 export const LandingNav = () => {
 	const [scrolled, setScrolled] = useState(false);
 	const [open, setOpen] = useState(false);
+	// Founders strip: dismissible, remembered on this device.
+	const [announceOn, setAnnounceOn] = useState(true);
 	const { open: openWaitlist } = useWaitlist();
+
+	useEffect(() => {
+		if (localStorage.getItem(ANNOUNCE_KEY) === "1") setAnnounceOn(false);
+	}, []);
+	const closeAnnounce = () => {
+		setAnnounceOn(false);
+		localStorage.setItem(ANNOUNCE_KEY, "1");
+		trackUI("announce_close", { position: "announce" });
+	};
 
 	useEffect(() => {
 		const on = () => setScrolled(window.scrollY > 24);
@@ -37,14 +50,21 @@ export const LandingNav = () => {
 
 	return (
 		<>
-			<div className="kl-announce">
-				<span className="kl-dot" aria-hidden />
-				<span>{announce.text}</span>
-				<KinLink href="/pre-order" onClick={() => trackUI("cta_reserve", { position: "announce" })}>
-					{announce.cta}
-				</KinLink>
-			</div>
-			<header className="kl-nav" data-scrolled={scrolled}>
+			{announceOn && (
+				<div className="kl-announce">
+					<span className="kl-dot" aria-hidden />
+					<span>{announce.text}</span>
+					<KinLink href="/pre-order" onClick={() => trackUI("cta_reserve", { position: "announce" })}>
+						{announce.cta}
+					</KinLink>
+					<button type="button" className="kl-announce-x" aria-label={announce.close} onClick={closeAnnounce}>
+						<svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
+							<path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.4" />
+						</svg>
+					</button>
+				</div>
+			)}
+			<header className="kl-nav" data-scrolled={scrolled} data-announce={announceOn}>
 				<nav aria-label="Main" className="kl-bar">
 					<KinLink href="/" aria-label={navCopy.home} className="kl-seg kl-seg-logo">
 						<KinLogo className="kl-nav-mark" title="" />

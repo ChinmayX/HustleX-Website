@@ -9,7 +9,7 @@ import { KinLink } from "@/kin/components/ui";
 import { useWaitlist } from "@/kin/components/Waitlist";
 import { kinConfig, showPlaceholderLabels } from "@/kin/config";
 import { faq } from "@/kin/content/faq";
-import { footerCopy, preorderCopy, proofCopy, quotesCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
+import { footerCopy, preorderCopy, quotesCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
 import { specs } from "@/kin/content/specs";
 import { trackUI } from "@/kin/lib/analytics";
 import { company } from "@/shared/company";
@@ -66,30 +66,6 @@ export const Quotes = () => {
 	);
 };
 
-/* ── Proof: two articles side by side ───────────────────────────────────── */
-
-export const Proof = () => (
-	<section className="kl-proof" aria-label={proofCopy.label}>
-		<div className="kl-wrap">
-			<div className="kl-proof-grid">
-				{proofCopy.cards.map(c => (
-					<article key={c.title} className="kl-proof-card">
-						<div className="kl-media">
-							<MediaSlot id={c.slot} fill />
-						</div>
-						<p className="kl-mono text-white">{c.kicker}</p>
-						<h3>{c.title}</h3>
-						<p className="kl-body max-w-[48ch] mb-8">{c.text}</p>
-						<footer>
-							<p className="text-[11px] text-[var(--kl-dim)]">{c.foot}</p>
-						</footer>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-);
-
 /* ── Specs: hero image + ruled grid of cells ────────────────────────────── */
 
 export const Specs = () => (
@@ -126,11 +102,13 @@ export const Preorder = () => {
 	return (
 		<section className="kl-po kl-light" data-tone="light" aria-labelledby="kl-po-title">
 			<div className="kl-wrap kl-po-grid">
-				<div>
+				<div className="kl-po-head">
 					<p className="kl-eyebrow">{preorderCopy.eyebrow}</p>
 					<h2 id="kl-po-title" className="kl-po-title">
 						{preorderCopy.title}
 					</h2>
+				</div>
+				<div className="kl-po-body">
 					<p className="kl-po-meta">
 						<span>
 							{preorderCopy.from} {full ? preorderCopy.regular : preorderCopy.founder}

@@ -21,6 +21,7 @@ export type Chip = { icon: ChipIcon; label: string; value: string; hint?: string
 export const announce = {
 	text: `Founders batch: the first ${kinConfig.founderBatchSize} at ${founder}`,
 	cta: "Reserve",
+	close: "Dismiss",
 };
 
 export const navCopy = {
@@ -189,26 +190,6 @@ export const quotesCopy = {
 		{ quote: "Placeholder: something they noticed about bar speed they hadn't before.", name: "Tester name", placeholder: true },
 		{ quote: "Placeholder: a coach's view on using Kin with clients.", name: "Tester name", placeholder: true },
 		{ quote: "Placeholder: a one-liner.", name: "Tester name", placeholder: true },
-	],
-};
-
-export const proofCopy = {
-	label: "How we test",
-	cards: [
-		{
-			kicker: "The reference",
-			title: "A rotary encoder on the bar, rep by rep",
-			text: "Every Kin measurement is checked against a lab-grade encoder tethered to the same bar.",
-			slot: "proof-rig" as SlotId,
-			foot: "Test rig · in progress",
-		},
-		{
-			kicker: "The results",
-			title: "Accuracy numbers, warts and all",
-			text: "We'll publish rep-count and bar-speed accuracy here once testing is done. Until then, every metric is tagged “In development”.",
-			slot: "proof-results" as SlotId,
-			foot: "Results · coming soon",
-		},
 	],
 };
 

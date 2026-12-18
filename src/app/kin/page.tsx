@@ -1,5 +1,5 @@
 import { AppSection } from "@/kin/components/landing/AppSection";
-import { Faq, LandingFooter, Preorder, Proof, Quotes, Specs, Thesis } from "@/kin/components/landing/Bottom";
+import { Faq, LandingFooter, Preorder, Quotes, Specs, Thesis } from "@/kin/components/landing/Bottom";
 import { Fit, Modes } from "@/kin/components/landing/Middle";
 import { Hero, LandingNav, Statement } from "@/kin/components/landing/Top";
 import { kinConfig, kinUrl } from "@/kin/config";
@@ -54,7 +54,6 @@ const KinHome = () => (
 			<AppSection />
 			<Thesis />
 			<Quotes />
-			<Proof />
 			<Specs />
 			<Preorder />
 			<Faq />
