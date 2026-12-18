@@ -160,7 +160,11 @@ export const Preorder = () => {
 					<p className="kl-po-small">{preorderCopy.small}</p>
 				</div>
 				<div className="kl-po-render">
-					<MediaSlot id={preorderCopy.slot} fill sizes="(min-width: 960px) 460px, 520px" />
+					{/* Idle float: the pod bobs and tilts while its shadow below tightens (CSS, kl-float). */}
+					<span className="kl-po-shadow" aria-hidden />
+					<div className="kl-po-float">
+						<MediaSlot id={preorderCopy.slot} fill sizes="(min-width: 960px) 460px, 380px" />
+					</div>
 				</div>
 			</div>
 		</section>

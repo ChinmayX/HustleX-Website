@@ -176,7 +176,7 @@ export const Hero = () => {
 			<div className="w-full">
 				<div className="kl-hero-stage">
 					<motion.div className="kl-hero-render" style={reduce ? undefined : { y: renderY }}>
-						{/* The loop turns the pod; the CSS float (kl-float) adds a slow bob, and the shadow below tightens. */}
+						{/* The loop turns the pod in place; the shadow below stays still. */}
 						<span className="kl-hero-shadow" aria-hidden />
 						<div className="kl-hero-float">
 							<MediaSlot id={heroCopy.slot} fill priority />

@@ -1269,12 +1269,9 @@
 	line-height: 1.45;
 	color: var(--kl-ink-2);
 }
-/* Idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it rises. */
 .kl-hero-float {
 	position: absolute;
 	inset: 0;
-	animation: kl-float 6s ease-in-out infinite;
-	will-change: transform;
 }
 /* Drawn above the loop: the video is opaque white, so underneath it the shadow would be hidden. */
 .kl-hero-shadow {
@@ -1287,6 +1284,26 @@
 	translate: -50% 0;
 	border-radius: 50%;
 	background: radial-gradient(closest-side, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0));
+	filter: blur(4px);
+}
+/* Pre-order pod: idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it
+   rises. The render is pod only (no baked shadow); --sh is where the shadow sits, as a share of the box
+   height, just under the pod. */
+.kl-po-float {
+	position: absolute;
+	inset: 0;
+	animation: kl-float 6s ease-in-out infinite;
+	will-change: transform;
+}
+.kl-po-shadow {
+	position: absolute;
+	left: 49%;
+	top: var(--sh, 64%);
+	width: 40%;
+	height: 7%;
+	translate: -50% -50%;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0));
 	filter: blur(4px);
 	animation: kl-float-shadow 6s ease-in-out infinite;
 }
@@ -1311,8 +1328,8 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.kl-hero-float,
-	.kl-hero-shadow {
+	.kl-po-float,
+	.kl-po-shadow {
 		animation: none;
 	}
 }
@@ -1557,17 +1574,21 @@
 		min-height: 0;
 		padding-block: 72px;
 	}
-	/* The pre-order render is 4:3 with the pod in its upper middle (shadow down to ~69% of the
-	   height). Show it wider than the column so the pod reads large, centred, and pull the
-	   heading and prices in over its empty top and bottom. Vertical % margins use the width. */
+	/* The pre-order render is 4:3 with the pod in its upper 7–64%. Keep it a little narrower than the
+	   column and give it room above and below; the empty bottom of the frame holds the shadow. */
+	.kl-po-grid {
+		gap: 20px;
+	}
+	/* Two lines on a 375 px phone: "Be one of the first / to lift with Kin." */
+	.kl-po-head .kl-po-title {
+		font-size: min(48px, 11.4vw);
+	}
 	.kl-po-grid > .kl-po-render {
-		--w: min(150%, 520px);
-		width: var(--w);
+		--sh: 69%;
+		width: min(100%, 380px);
 		aspect-ratio: 4 / 3;
-		justify-self: start;
-		margin-left: calc((100% - var(--w)) / 2);
-		margin-top: calc(var(--w) * -0.03);
-		margin-bottom: calc(var(--w) * -0.2);
+		justify-self: center;
+		margin-block: 8px -12%;
 	}
 	.kl-po-body .kl-po-meta {
 		margin-top: 0;
