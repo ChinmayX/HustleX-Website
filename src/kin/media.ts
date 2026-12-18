@@ -271,10 +271,10 @@ const slots = {
 	"proof-results": photo("Chart of Kin vs encoder, or the team at the rig", "Kin accuracy testing", [16, 9]),
 	"footer-photo": {
 		...photo(
-			"Gym-bag flat lay on concrete, Kin on a folded towel in the middle",
-			"Kin on a folded towel next to a shaker, a phone, earbuds and a car key",
+			"Gym-bag flat lay on concrete in window light, Kin on a folded towel in the middle",
+			"Kin on a folded towel next to an open gym bag, a shaker, keys, earbuds and a phone",
 		),
-		// Master and prompts: Kin repo software/design/photography/ (footer-gym-bag.jpg, 3196×1152)
+		// Master and prompts: Kin repo software/design/photography/ (footer-gym-window.jpg, 3456×1152)
 		asset: {
 			kind: "image",
 			src: "/kin/media/footer-photo/footer-photo-1600.jpg",
@@ -283,7 +283,7 @@ const slots = {
 				webp: "/kin/media/footer-photo/footer-photo-800.webp 800w, /kin/media/footer-photo/footer-photo-1600.webp 1600w, /kin/media/footer-photo/footer-photo-2560.webp 2560w",
 			},
 			width: 1600,
-			height: 577,
+			height: 533,
 		},
 	},
 	"preorder-thumb": {
