@@ -18,7 +18,15 @@ const ANNOUNCE_KEY = "kin-announce-closed";
 
 // The nav is one dark bar in three joined blocks: logo, links, pre-order. Small "necks"
 // (.kl-neck) join the blocks. On phones the links block becomes a Menu button that opens a panel.
+// The header's entrance (CSS, keyed on data-intro) plays on a full page load only, not when
+// the visitor comes back to this page from another Kin page in the same visit.
+let navIntroPlayed = false;
+
 export const LandingNav = () => {
+	const [intro] = useState(() => !navIntroPlayed);
+	useEffect(() => {
+		navIntroPlayed = true;
+	}, []);
 	const [scrolled, setScrolled] = useState(false);
 	const [open, setOpen] = useState(false);
 	// Founders strip: dismissible, remembered on this device.
@@ -51,7 +59,7 @@ export const LandingNav = () => {
 	return (
 		<>
 			{announceOn && (
-				<div className="kl-announce">
+				<div className="kl-announce" data-intro={intro || undefined}>
 					<span className="kl-dot" aria-hidden />
 					<span>{announce.text}</span>
 					<KinLink href="/pre-order" onClick={() => trackUI("cta_reserve", { position: "announce" })}>
@@ -64,7 +72,12 @@ export const LandingNav = () => {
 					</button>
 				</div>
 			)}
-			<header className="kl-nav" data-scrolled={scrolled} data-announce={announceOn}>
+			<header
+				className="kl-nav"
+				data-scrolled={scrolled}
+				data-announce={announceOn}
+				data-intro={intro || undefined}
+			>
 				<nav aria-label="Main" className="kl-bar">
 					<KinLink href="/" aria-label={navCopy.home} className="kl-seg kl-seg-logo">
 						<KinLogo className="kl-nav-mark" title="" />

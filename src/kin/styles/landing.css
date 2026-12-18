@@ -210,8 +210,11 @@
 
 /* ── Announcement bar + nav ───────────────────────────────────────────────── */
 
+/* Sits over the top of the hero rather than pushing the page down, so it can arrive late
+   (see the entrance below) without leaving a dark gap above the header first. */
 .kl-announce {
-	position: relative;
+	position: absolute;
+	inset: 0 0 auto;
 	padding-inline: 40px;
 	z-index: 60;
 	display: flex;
@@ -418,6 +421,79 @@
 	}
 	.kl-pill-cta {
 		padding: 0 18px;
+	}
+}
+/* Entrance, once per page load (data-intro, see LandingNav): the logo and Pre-order blocks
+   drop in, the middle block opens out from its centre, the joins close the gaps, then the
+   links fade in one by one. About 0.9 s. At 2 s the whole founders strip drops in from above
+   the window; it overlays the hero, so nothing else moves. Pure CSS so it
+   starts on first paint, and skipped entirely when the visitor asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.kl-announce[data-intro] {
+		animation: kl-announce-in 0.5s var(--kl-ease) 2s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-logo,
+	.kl-nav[data-intro] .kl-seg-cta {
+		animation: kl-nav-drop 0.5s var(--kl-ease) 0.1s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-cta {
+		animation-delay: 0.16s;
+	}
+	.kl-nav[data-intro] .kl-seg-links,
+	.kl-nav[data-intro] .kl-seg-menu {
+		animation: kl-nav-open 0.55s var(--kl-ease) 0.3s backwards;
+	}
+	.kl-nav[data-intro] .kl-neck {
+		animation: kl-nav-fade 0.2s ease-out 0.68s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-links li,
+	.kl-nav[data-intro] .kl-pill-menu > * {
+		animation: kl-nav-rise 0.35s var(--kl-ease) 0.55s backwards;
+	}
+	.kl-nav[data-intro] .kl-seg-links li:nth-child(2),
+	.kl-nav[data-intro] .kl-pill-menu > :nth-child(2) {
+		animation-delay: 0.62s;
+	}
+	.kl-nav[data-intro] .kl-seg-links li:nth-child(3) {
+		animation-delay: 0.69s;
+	}
+	.kl-nav[data-intro] .kl-seg-links li:nth-child(n + 4) {
+		animation-delay: 0.76s;
+	}
+}
+@keyframes kl-nav-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+}
+@keyframes kl-nav-open {
+	from {
+		clip-path: inset(0 calc(50% - var(--bar-h) / 2) round 999px);
+		opacity: 0;
+	}
+	30% {
+		opacity: 1;
+	}
+	to {
+		clip-path: inset(0 0 round 999px);
+	}
+}
+@keyframes kl-announce-in {
+	from {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+}
+@keyframes kl-nav-fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes kl-nav-rise {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
 	}
 }
 .kl-sheet {
@@ -1149,7 +1225,7 @@
 
 .kl-hero {
 	position: relative;
-	height: calc(100svh - 32px);
+	height: 100svh;
 	min-height: 600px;
 	display: grid;
 	place-items: center;
