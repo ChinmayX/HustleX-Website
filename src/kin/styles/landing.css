@@ -1462,13 +1462,31 @@
 		min-height: 0;
 		padding-block: 72px;
 	}
+	/* The pre-order render is 4:3 with the pod in its upper middle (shadow down to ~69% of the
+	   height). Show it wider than the column so the pod reads large, centred, and pull the
+	   heading and prices in over its empty top and bottom. Vertical % margins use the width. */
 	.kl-po-grid > .kl-po-render {
-		/* The render has transparent space around the pod; pull the text in over it. */
-		width: min(80%, 320px);
-		margin-block: -40px -28px;
+		--w: min(150%, 520px);
+		width: var(--w);
+		aspect-ratio: 4 / 3;
+		justify-self: start;
+		margin-left: calc((100% - var(--w)) / 2);
+		margin-top: calc(var(--w) * -0.03);
+		margin-bottom: calc(var(--w) * -0.2);
 	}
 	.kl-po-body .kl-po-meta {
 		margin-top: 0;
+	}
+	/* Heading and price line stay left; tiers, buttons and small print are centred. */
+	.kl-po-body .kl-stack {
+		margin-inline: auto;
+	}
+	.kl-po-body .kl-po-actions {
+		justify-content: center;
+	}
+	.kl-po-body .kl-po-small {
+		margin-inline: auto;
+		text-align: center;
 	}
 }
 .kl-po-title {

@@ -160,7 +160,7 @@ export const Preorder = () => {
 					<p className="kl-po-small">{preorderCopy.small}</p>
 				</div>
 				<div className="kl-po-render">
-					<MediaSlot id={preorderCopy.slot} fill sizes="(min-width: 960px) 460px, 90vw" />
+					<MediaSlot id={preorderCopy.slot} fill sizes="(min-width: 960px) 460px, 520px" />
 				</div>
 			</div>
 		</section>
