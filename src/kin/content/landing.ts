@@ -176,24 +176,6 @@ export const thesisCopy = {
 	],
 };
 
-/**
- * Tester quotes. PLACEHOLDERS: replace with real quotes (with permission) from
- * the first testers. While every quote is a placeholder, the section only shows
- * in preview mode (NEXT_PUBLIC_SHOW_MEDIA_PLACEHOLDER_LABELS not "false").
- */
-export const quotesCopy = {
-	eyebrow: "From the testers",
-	title: "The people who lifted with it first.",
-	featured: { quote: "Placeholder: the one line a tester said that sums Kin up.", name: "Tester name", placeholder: true },
-	quotes: [
-		{ quote: "Placeholder: a short reaction from a tester.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: what changed in their sessions once they stopped typing sets.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: something they noticed about bar speed they hadn't before.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: a coach's view on using Kin with clients.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: a one-liner.", name: "Tester name", placeholder: true },
-	],
-};
-
 export const specsCopy = {
 	id: "specs",
 	title: "Tech specs",

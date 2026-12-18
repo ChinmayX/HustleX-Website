@@ -19,6 +19,7 @@
 - [ ] Specs: confirm each row, set `target: false` only on measured values; fill Weight
 - [ ] Bento: flip cards to `live` only once validated; remove or replace the illustrative stats
 - [ ] Proof: add accuracy `results` once measured
+- [ ] **Proof and social validation on /kin.** The placeholder tester-quotes section was removed on 2026-12-18, so the page has no proof right now. Add it back once it's real: tester quotes (with permission, real names), and things like a short clip of a lifter using it, measured accuracy, reservation count or press. Place it between Thesis and Specs, where the quotes were.
 - [ ] Build log: replace the placeholder entries
 - [ ] `contentFlags.holdsThroughDrops` only once drop-tested
 - [ ] Legal drafts reviewed by a lawyer, then set `draft: false` in `content/legal.ts`

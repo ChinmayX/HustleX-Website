@@ -7,9 +7,9 @@ import { KinLogo } from "@/kin/components/KinLogo";
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
 import { KinLink } from "@/kin/components/ui";
 import { useWaitlist } from "@/kin/components/Waitlist";
-import { kinConfig, showPlaceholderLabels } from "@/kin/config";
+import { kinConfig } from "@/kin/config";
 import { faq } from "@/kin/content/faq";
-import { footerCopy, preorderCopy, quotesCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
+import { footerCopy, preorderCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
 import { specs } from "@/kin/content/specs";
 import { trackUI } from "@/kin/lib/analytics";
 import { company } from "@/shared/company";
@@ -33,38 +33,6 @@ export const Thesis = () => (
 		</div>
 	</section>
 );
-
-/* ── Tester quotes: featured line, then a ruled row of cards ────────────── */
-
-export const Quotes = () => {
-	const all = [quotesCopy.featured, ...quotesCopy.quotes];
-	// Placeholders only show in preview mode; real quotes always show.
-	if (all.every(q => q.placeholder) && !showPlaceholderLabels) return null;
-	return (
-		<section className="kl-quotes kl-light" data-tone="light">
-			<div className="kl-wrap">
-				<div className="kl-quotes-head">
-					<div>
-						<p className="kl-eyebrow">{quotesCopy.eyebrow}</p>
-						<h2 className="kl-quotes-title">{quotesCopy.title}</h2>
-					</div>
-					<figure className="kl-quote-featured md:pt-8">
-						<blockquote>“{quotesCopy.featured.quote}”</blockquote>
-						<figcaption className="kl-quote-name">{quotesCopy.featured.name}</figcaption>
-					</figure>
-				</div>
-				<div className="kl-quote-grid">
-					{quotesCopy.quotes.map((q, i) => (
-						<figure key={i} className="kl-quote-card">
-							<blockquote>“{q.quote}”</blockquote>
-							<figcaption className="kl-quote-name">{q.name}</figcaption>
-						</figure>
-					))}
-				</div>
-			</div>
-		</section>
-	);
-};
 
 /* ── Specs: hero image + ruled grid of cells ────────────────────────────── */
 
