@@ -152,9 +152,9 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		snapAt: 0.62,
 	},
-	// Hero turntable from the Kin repo, software/design/renders (kin_turntable.py): one slow turn, 288 frames,
-	// 24 fps, seamless, lit like product-render_hero. MP4 over white; the transparent frames stay in the Kin repo
-	// for when the hero gets a photo background.
+	// Turntable from the Kin repo, software/design/renders (kin_turntable.py): one slow turn, 288 frames,
+	// 24 fps, seamless, lit like product-render_hero. MP4 over white; the transparent frames stay in the Kin repo.
+	// Shown as the Tech specs image (the slot keeps its first name).
 	"hero-turntable": {
 		type: "video loop",
 		aspect: { desktop: [1, 1] },

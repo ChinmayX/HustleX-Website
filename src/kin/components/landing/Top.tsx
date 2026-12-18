@@ -157,20 +157,8 @@ export const LandingNav = () => {
 
 /* ── Hero: the pod floating in the middle, headline bottom left ─────────── */
 
-/* Background trials, picked with ?bg= while we decide: plain white, the rock photo as it is, rocks under a
-   fade to white, rocks under a soft light behind the pod. Plain is the default. */
-const HERO_BGS = ["plain", "rock", "fade", "glow"] as const;
-type HeroBg = (typeof HERO_BGS)[number];
-const ROCKS = "/kin/media/hero-rocks/hero-rocks";
-
 export const Hero = () => {
 	const ref = useRef<HTMLElement>(null);
-	const [bg, setBg] = useState<HeroBg>("plain");
-	useEffect(() => {
-		const q = new URLSearchParams(window.location.search).get("bg");
-		if (HERO_BGS.includes(q as HeroBg)) setBg(q as HeroBg);
-	}, []);
-	const rocks = bg === "rock" ? ROCKS : `${ROCKS}-cut`;
 	const reduce = useReducedMotion();
 	const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 	const renderY = useTransform(scrollYProgress, [0, 1], [0, 80]);
@@ -184,13 +172,7 @@ export const Hero = () => {
 	};
 
 	return (
-		<section ref={ref} className="kl-hero kl-light" data-tone={bg === "plain" ? "light" : "dark"} data-bg={bg} aria-labelledby="kl-h1">
-			{bg !== "plain" && (
-				<div className="kl-hero-bg" aria-hidden>
-					{/* eslint-disable-next-line @next/next/no-img-element -- decorative backdrop, sized by CSS */}
-					<img src={`${rocks}-1920.webp`} srcSet={`${rocks}-960.webp 960w, ${rocks}-1920.webp 1920w`} sizes="100vw" alt="" decoding="async" />
-				</div>
-			)}
+		<section ref={ref} className="kl-hero kl-light" data-tone="light" aria-labelledby="kl-h1">
 			<div className="kl-hero-main w-full">
 				<div className="kl-hero-stage">
 					<motion.div className="kl-hero-render" style={reduce ? undefined : { y: renderY }}>

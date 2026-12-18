@@ -293,9 +293,9 @@
 	align-items: stretch;
 	height: var(--bar-h);
 	pointer-events: auto;
-	/* Four 1px hard shadows make a grey outline that follows the joined shape. */
-	filter: drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge))
-		drop-shadow(0 -1px 0 var(--edge)) drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
+	/* Four half-pixel hard shadows make a hairline grey outline that follows the joined shape. */
+	filter: drop-shadow(0.5px 0 0 var(--edge)) drop-shadow(-0.5px 0 0 var(--edge)) drop-shadow(0 0.5px 0 var(--edge))
+		drop-shadow(0 -0.5px 0 var(--edge)) drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
 }
 .kl-seg {
 	position: relative;
@@ -959,7 +959,8 @@
 .kl-specs-hero {
 	position: relative;
 	min-height: 360px;
-	background: #e9e8e4;
+	/* White: the turntable loop is rendered over white. */
+	background: #fff;
 	color: #b9b7b0;
 	overflow: hidden;
 }
@@ -1260,72 +1261,6 @@
 	--sh: 80%;
 }
 
-/* Background trials (?bg=). The rocks sit along the bottom; the cut-out has a clear sky, so the colour
-   behind it shows through. */
-.kl-hero-bg {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-}
-.kl-hero-bg img {
-	position: absolute;
-	left: 0;
-	bottom: 0;
-	width: 100%;
-	height: auto;
-}
-/* rock: the photo as it is, black sky and all. */
-.kl-hero[data-bg="rock"] {
-	background: #000;
-}
-.kl-hero[data-bg="rock"] .kl-hero-bg img {
-	height: 100%;
-	object-fit: cover;
-	object-position: center bottom;
-}
-/* fade: white under the navbar, fading straight down to near-black behind the rocks. */
-.kl-hero[data-bg="fade"] {
-	background: linear-gradient(to bottom, #fff 0%, #fff 12%, #d6d5d2 34%, #8a8986 54%, #3a3937 70%, #0f0e0d 84%, #0a0908 100%);
-}
-/* glow: one light from the top centre, white under the navbar, falling off to dark at the sides and floor. */
-.kl-hero[data-bg="glow"] {
-	background: radial-gradient(ellipse 70% 85% at 50% 0%, #fff 0%, #ecebe8 22%, #a9a8a5 46%, #4a4947 68%, #161514 86%, #0a0908 100%);
-}
-/* Phones: full width would leave a thin strip of rock, so keep them a set height and crop the sides. */
-@media (max-width: 640px) {
-	.kl-hero:not([data-bg="rock"]) .kl-hero-bg img {
-		left: 50%;
-		width: auto;
-		max-width: none;
-		height: 30svh;
-		translate: -50% 0;
-	}
-	/* The screen is tall, so the light reaches further down: the rocks sit on grey, not on black. */
-	.kl-hero[data-bg="fade"] {
-		background: linear-gradient(to bottom, #fff 0%, #fff 10%, #dcdbd8 32%, #a3a29f 52%, #6a6966 68%, #2e2d2b 84%, #0a0908 100%);
-	}
-	.kl-hero[data-bg="glow"] {
-		background: radial-gradient(ellipse 120% 85% at 50% 0%, #fff 0%, #ecebe8 25%, #b4b3b0 50%, #6f6e6b 70%, #2e2d2b 88%, #0a0908 100%);
-	}
-}
-/* A little shade along the floor so the copy reads over the rocks. */
-.kl-hero-bg::after {
-	content: "";
-	position: absolute;
-	inset: auto 0 0;
-	height: 32%;
-	background: linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
-}
-/* On the dark trials the copy turns white and the floor shadow goes (the pod floats over rocks). */
-.kl-hero:not([data-bg="plain"]) .kl-hero-h1 {
-	color: #fff;
-}
-.kl-hero:not([data-bg="plain"]) .kl-hero-line {
-	color: rgb(255 255 255 / 0.72);
-}
-.kl-hero:not([data-bg="plain"]) .kl-hero-shadow {
-	display: none;
-}
 /* Headline bottom left, one line bottom right. */
 .kl-hero-copy {
 	position: absolute;
@@ -1714,11 +1649,9 @@
 /* Transparent product renders: show the whole pod, never crop. */
 .kl-hero-render img,
 .kl-po-render img,
-.kl-specs-hero img {
+.kl-specs-hero img,
+.kl-specs-hero video {
 	object-fit: contain;
-}
-.kl-specs-hero img {
-	padding: 6%;
 }
 /* Figma screens are taller than the phone: scroll inside the frame. */
 .ka-shot {

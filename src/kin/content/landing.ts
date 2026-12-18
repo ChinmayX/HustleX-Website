@@ -180,7 +180,7 @@ export const specsCopy = {
 	id: "specs",
 	title: "Tech specs",
 	intro: "Kin fits a motion sensor, a Bluetooth radio and a rechargeable battery into something the size of a key fob, with no buttons and nothing to snag on a bar.",
-	slot: "object-detail-1" as SlotId, // top-down render, read like a spec drawing
+	slot: "hero-turntable" as SlotId, // the pod turning slowly, so every side is seen
 };
 
 export const preorderCopy = {
