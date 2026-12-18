@@ -263,7 +263,7 @@
    Desktop: bar-h 56, gap 8, join 14 thick. Phone: bar-h 52, gap 6, join 12 thick. */
 .kl-nav {
 	--bar: #000;
-	--edge: #3a3a38;
+	--edge: #2e2e2c;
 	--bar-h: 56px;
 	--gap: 8px;
 	--fr: 6.88px;
@@ -293,9 +293,18 @@
 	align-items: stretch;
 	height: var(--bar-h);
 	pointer-events: auto;
-	/* Four half-pixel hard shadows make a hairline grey outline that follows the joined shape. */
-	filter: drop-shadow(0.5px 0 0 var(--edge)) drop-shadow(-0.5px 0 0 var(--edge)) drop-shadow(0 0.5px 0 var(--edge))
-		drop-shadow(0 -0.5px 0 var(--edge)) drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
+	/* Four hard shadows make a grey outline that follows the joined shape. --hair is one device pixel:
+	   1 px on standard screens, 0.5 px on 2x and up. Offsets that aren't a whole device pixel get rounded
+	   unevenly (at 0.5 or 0.75 px on a 1x screen the bottom edge vanished). */
+	--hair: 1px;
+	filter: drop-shadow(var(--hair) 0 0 var(--edge)) drop-shadow(calc(-1 * var(--hair)) 0 0 var(--edge))
+		drop-shadow(0 var(--hair) 0 var(--edge)) drop-shadow(0 calc(-1 * var(--hair)) 0 var(--edge))
+		drop-shadow(0 10px 24px rgb(0 0 0 / 0.16));
+}
+@media (min-resolution: 2dppx) {
+	.kl-bar {
+		--hair: 0.5px;
+	}
 }
 .kl-seg {
 	position: relative;
