@@ -15,16 +15,15 @@ Source of truth for *what*: [`kin-website-build-spec.md`](../../kin-website-buil
 
 ```
 src/
-  middleware.ts               / → /kin (307) while HUSTLEX_ROOT_REDIRECTS_TO_KIN is not "false"
   shared/                     reusable by the future HustleX company site
-    site.ts                   siteUrl, root-redirect flag
+    site.ts                   siteUrl
     company.ts                legal entity, address, CIN/GSTIN
     fonts.ts                  Inter Tight / Inter / JetBrains Mono (self-hosted via next/font)
   app/
     layout.tsx                bare shared shell (html/body, metadataBase)
-    (hustlex)/…               the original HustleX site, parked, untouched (route group, same URLs)
+    (hustlex)/…               the HustleX site at / (route group, same URLs)
     kin/…                     every Kin route (see below)
-    sitemap.ts, robots.ts     Kin-only sitemap while the redirect is on
+    sitemap.ts, robots.ts     HustleX and Kin pages
   kin/
     config.ts                 ALL business values (prices, batch, links, toggles, basePath)
     media.ts                  media slot manifest (every image/video/animation)

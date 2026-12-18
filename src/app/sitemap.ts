@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { kinUrl } from "@/kin/config";
-import { rootRedirectsToKin, siteUrl } from "@/shared/site";
+import { siteUrl } from "@/shared/site";
 
 const kinRoutes = [
 	{ path: "", priority: 1 },
@@ -14,12 +14,10 @@ const kinRoutes = [
 	{ path: "/legal/shipping", priority: 0.3 },
 ];
 
-// Parked HustleX pages: only listed once the root redirect is switched off.
 const hustlexRoutes = ["", "/about", "/team", "/download", "/support", "/privacy", "/terms", "/refund", "/shipping"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	const now = new Date();
 	const kin = kinRoutes.map(r => ({ url: kinUrl(r.path), lastModified: now, priority: r.priority }));
-	if (rootRedirectsToKin) return kin;
 	return [...hustlexRoutes.map(p => ({ url: `${siteUrl}${p}`, lastModified: now })), ...kin];
 }

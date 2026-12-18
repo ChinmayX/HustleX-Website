@@ -6,7 +6,7 @@
 
 ## Kin (`/kin`)
 
-The Kin product and pre-order site. While `HUSTLEX_ROOT_REDIRECTS_TO_KIN` isn't `"false"`, `/` temporarily redirects to `/kin`. The original HustleX pages are parked, unchanged, in `src/app/(hustlex)/`.
+The Kin product and pre-order site, served only under `/kin`. The root of the domain is the HustleX site, in `src/app/(hustlex)/`.
 
 - **Prices, batch size, links, toggles:** `src/kin/config.ts`
 - **All copy:** `src/kin/content/`

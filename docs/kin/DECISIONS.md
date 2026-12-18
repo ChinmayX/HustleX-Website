@@ -9,8 +9,8 @@ Defaults picked where the spec was open. Change any of them freely.
 | 3 | Accent **#C8FF2E** (electric volt-lime) on graphite #0B0B0C. Not rabbit's orange, to avoid looking like a copy. | One token: `--kin-accent` in `src/kin/styles/kin.css`. |
 | 4 | Fonts: **Inter Tight** (display), **Inter** (text), **JetBrains Mono** (numbers/labels), self-hosted via `next/font`. | `src/shared/fonts.ts`. |
 | 5 | Sentence-case headlines, not all-lowercase. Wordmark is lowercase `kin`. | Readability; copy lives in `src/kin/content/home.ts`. |
-| 6 | HustleX pages moved into the `(hustlex)` route group. URLs unchanged. Only `/` redirects; old pages stay reachable but out of the sitemap. | App-store listings likely still link `/privacy` and `/terms`. |
-| 7 | Redirect lives in `src/middleware.ts` (runtime env), defaults **on** when unset. | Set `HUSTLEX_ROOT_REDIRECTS_TO_KIN=false` to restore the HustleX home. |
+| 6 | HustleX pages moved into the `(hustlex)` route group. URLs unchanged. | App-store listings likely still link `/privacy` and `/terms`. |
+| 7 | ~~`/` redirects to `/kin` via `src/middleware.ts`.~~ Removed 2026-12-18: `/` is the HustleX home again and Kin is only under `/kin`. Both are in the sitemap. | Founder's call. |
 | 8 | Scroll-scrub uses `motion`'s `useScroll` (already a dependency) instead of adding GSAP. | `src/kin/components/sections/Clip.tsx`. |
 | 9 | Rive/Lottie runtimes load from a pinned CDN URL only when a slot of that type is near the viewport. No npm dependency yet. | `RUNTIMES` in `src/kin/components/media/AnimationPlayer.tsx`. |
 | 10 | Until `logo-kin` is supplied, the nav shows a text wordmark rather than a dashed placeholder (it reads better at nav size). | `Wordmark` in `src/kin/components/ui.tsx`. |

@@ -7,8 +7,7 @@ import { IconoirProvider } from "iconoir-react";
 
 import { outfit } from "@/ui/fonts";
 
-// The original HustleX site. Parked while HUSTLEX_ROOT_REDIRECTS_TO_KIN is on
-// (see src/middleware.ts). Nothing here is deleted; it comes back when the flag is off.
+// The HustleX site, served at the root of the domain. Kin lives at /kin (src/app/kin).
 
 const title = "HustleX | Where Hustle Meets Rewards";
 const description =
