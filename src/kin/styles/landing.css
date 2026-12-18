@@ -1237,28 +1237,37 @@
 	place-items: center;
 	width: 100%;
 }
-.kl-hero-word {
-	position: absolute;
-	inset-inline: 0;
-	top: 50%;
-	translate: 0 -50%;
-	display: flex;
-	justify-content: space-between;
-	width: min(82vw, 1180px);
-	margin-inline: auto;
-	font-size: clamp(16px, 1.9vw, 28px);
-	pointer-events: none;
-}
-.kl-hero-word .kl-wordmark {
-	color: #1f1f1e;
-	font-family: var(--ff-text), system-ui, sans-serif;
-	font-weight: 300;
-	letter-spacing: 0.9em;
-}
 .kl-hero-render {
 	position: relative;
-	width: clamp(200px, 22vw, 320px);
+	width: clamp(280px, 40vw, 580px);
 	aspect-ratio: 1;
+}
+/* Headline bottom left, one line bottom right. */
+.kl-hero-copy {
+	position: absolute;
+	inset-inline: var(--kl-gutter);
+	bottom: clamp(28px, 5vh, 56px);
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 32px;
+	pointer-events: none;
+}
+.kl-hero-h1 {
+	margin: 0;
+	font-family: var(--ff-display), system-ui, sans-serif;
+	font-weight: 300;
+	font-size: clamp(44px, 6.2vw, 96px);
+	line-height: 0.98;
+	letter-spacing: -0.045em;
+	color: #111;
+}
+.kl-hero-line {
+	max-width: 30ch;
+	margin: 0 0 0.5em;
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--kl-ink-2);
 }
 /* Idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it rises. */
 .kl-hero-float {
@@ -1267,8 +1276,10 @@
 	animation: kl-float 6s ease-in-out infinite;
 	will-change: transform;
 }
+/* Drawn above the loop: the video is opaque white, so underneath it the shadow would be hidden. */
 .kl-hero-shadow {
 	position: absolute;
+	z-index: 1;
 	left: 50%;
 	bottom: 15%;
 	width: 56%;
@@ -1346,11 +1357,19 @@
 	margin-top: clamp(40px, 6vh, 72px);
 }
 @media (max-width: 640px) {
-	.kl-hero-word {
-		width: calc(100vw - 2 * var(--kl-gutter));
-		top: auto;
-		bottom: -56px;
-		translate: none;
+	.kl-hero-stage {
+		translate: 0 -6svh;
+	}
+	.kl-hero-render {
+		width: min(78vw, 360px);
+	}
+	.kl-hero-copy {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+	.kl-hero-line {
+		margin: 0;
 	}
 	.kl-hero-cta {
 		margin-top: 112px;

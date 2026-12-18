@@ -155,15 +155,12 @@ export const LandingNav = () => {
 	);
 };
 
-const Spaced = ({ text }: { text: string }) => <span className="kl-wordmark">{text}</span>;
-
 /* ── Hero: white, product render in the middle, wordmark split around it ── */
 
 export const Hero = () => {
 	const ref = useRef<HTMLElement>(null);
 	const reduce = useReducedMotion();
 	const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-	const spread = useTransform(scrollYProgress, [0, 0.6], [0, 60]);
 	const renderY = useTransform(scrollYProgress, [0, 1], [0, 80]);
 	const film = media["hero-film"].asset;
 	const [open, setOpen] = useState(false);
@@ -176,20 +173,13 @@ export const Hero = () => {
 
 	return (
 		<section ref={ref} className="kl-hero kl-light" data-tone="light" aria-labelledby="kl-h1">
-			<h1 id="kl-h1" className="sr-only">
-				{heroCopy.h1}
-			</h1>
 			<div className="w-full">
 				<div className="kl-hero-stage">
-					<motion.div className="kl-hero-word" aria-hidden style={reduce ? undefined : { paddingInline: spread }}>
-						<Spaced text={heroCopy.word[0]} />
-						<Spaced text={heroCopy.word[1]} />
-					</motion.div>
 					<motion.div className="kl-hero-render" style={reduce ? undefined : { y: renderY }}>
-						{/* Idle float: the pod bobs and tilts while its ground shadow tightens (CSS, kl-float). */}
+						{/* The loop turns the pod; the CSS float (kl-float) adds a slow bob, and the shadow below tightens. */}
 						<span className="kl-hero-shadow" aria-hidden />
 						<div className="kl-hero-float">
-							<MediaSlot id={heroCopy.slot} fill priority sizes="320px" />
+							<MediaSlot id={heroCopy.slot} fill priority />
 						</div>
 					</motion.div>
 				</div>
@@ -202,6 +192,12 @@ export const Hero = () => {
 						</button>
 					</div>
 				)}
+			</div>
+			<div className="kl-hero-copy">
+				<h1 id="kl-h1" className="kl-hero-h1">
+					{heroCopy.h1}
+				</h1>
+				<p className="kl-hero-line">{heroCopy.line}</p>
 			</div>
 			{open && film && film.kind === "video" && <FilmDialog src={film.mp4} poster={film.poster} onClose={() => setOpen(false)} />}
 		</section>

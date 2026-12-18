@@ -152,6 +152,17 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		snapAt: 0.62,
 	},
+	// Hero turntable from the Kin repo, software/design/renders (kin_turntable.py): one slow turn, 288 frames,
+	// 24 fps, seamless, lit like product-render_hero. MP4 over white; the transparent frames stay in the Kin repo
+	// for when the hero gets a photo background.
+	"hero-turntable": {
+		type: "video loop",
+		aspect: { desktop: [1, 1] },
+		recommended: "960×960 MP4 (H.264) on white · 12 s seamless turn · < 1.5 MB · poster",
+		description: "The pod turning slowly in place, its facet edges catching the light",
+		alt: "Kin, the clip-on strength tracker, turning slowly",
+		asset: { kind: "video", mp4: "/kin/media/hero-turntable/hero-turntable-960.mp4", poster: "/kin/media/hero-turntable/hero-turntable-poster.webp" },
+	},
 	// Snap loops from the Kin repo, software/design/renders (kin_loop.py): 120 frames, 30 fps, seamless.
 	"snap-barbell": {
 		type: "video loop",

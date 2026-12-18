@@ -38,11 +38,12 @@ export const navCopy = {
 };
 
 export const heroCopy = {
-	/** Visually hidden h1 for search and screen readers. */
-	h1: "Kin: every rep, logged",
-	/** The spaced wordmark, split around the product render. */
-	word: ["Kin", "Tracker"],
-	slot: "product-render" as SlotId,
+	/** The page's h1, bottom left. */
+	h1: "Every rep, logged.",
+	/** One supporting line, bottom right. Keep it to what the spec sheet backs. */
+	line: "Clips onto your bar or weight stack and logs every set for you.",
+	/** The pod turning slowly in place (turntable loop). */
+	slot: "hero-turntable" as SlotId,
 	watch: "Watch the launch video",
 };
 
