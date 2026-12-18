@@ -36,10 +36,16 @@ export const Thesis = () => (
 
 /* ── Specs: hero image + ruled grid of cells ────────────────────────────── */
 
+// While every value is a target, one tag by the heading says so instead of a tag in every cell.
+const allTarget = specs.rows.every(r => r.target);
+
 export const Specs = () => (
 	<section id={specsCopy.id} className="kl-specs">
 		<div className="kl-wrap">
-			<h2 className="kl-h2">{specsCopy.title}</h2>
+			<h2 className="kl-h2 kl-specs-title">
+				{specsCopy.title}
+				{allTarget && <span className="kl-tag">{specs.allTargetTag}</span>}
+			</h2>
 			<p className="kl-body kl-specs-intro">{specsCopy.intro}</p>
 			<div className="kl-specs-grid">
 				<div className="kl-specs-hero">
@@ -47,16 +53,18 @@ export const Specs = () => (
 				</div>
 				{specs.rows.map(r => (
 					<div key={r.label} className="kl-spec">
-						{specIcons[r.label] ?? specIcons.Size}
+						{specIcons[r.icon ?? r.label] ?? specIcons.Size}
 						<h3>
 							{r.label}
-							{r.target && <span className="kl-tag !h-[17px] !text-[9px]">{specs.targetTag}</span>}
+							{r.target && !allTarget && <span className="kl-tag !h-[17px] !text-[9px]">{specs.targetTag}</span>}
 						</h3>
 						<p>{r.value || specs.todoValue}</p>
 					</div>
 				))}
 			</div>
-			<p className="kl-specs-note">{specs.note}</p>
+			<p className="kl-specs-note">
+				{specs.inBox} {specs.note}
+			</p>
 		</div>
 	</section>
 );

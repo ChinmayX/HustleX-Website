@@ -43,7 +43,7 @@ export const heroCopy = {
 	/** One supporting line, bottom right. Keep it to what the spec sheet backs. */
 	line: "Clips onto your bar or weight stack and logs every set for you.",
 	/** The pod turning slowly in place (turntable loop). */
-	slot: "hero-turntable" as SlotId,
+	slot: "product-render" as SlotId,
 	watch: "Watch the launch video",
 };
 

@@ -963,11 +963,20 @@
 	color: #b9b7b0;
 	overflow: hidden;
 }
+.kl-specs-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+}
+.kl-specs-title .kl-tag {
+	letter-spacing: 0.04em;
+}
 .kl-spec {
-	padding: 28px 22px 30px;
+	padding: 26px 22px 28px;
 	border-bottom: 1px solid var(--kin-line);
 	border-right: 1px solid var(--kin-line);
-	min-height: 180px;
+	min-height: 150px;
 }
 .kl-spec svg {
 	width: 20px;
@@ -1239,12 +1248,88 @@
 }
 .kl-hero-render {
 	position: relative;
-	width: clamp(280px, 40vw, 580px);
-	aspect-ratio: 1;
+	width: clamp(320px, 44vw, 640px);
+	aspect-ratio: 4 / 3;
+}
+.kl-hero-main {
+	position: relative;
+	z-index: 1;
+}
+/* Same shadow as the pre-order pod, sat under the hero still. */
+.kl-hero-shadow {
+	--sh: 80%;
+}
+
+/* Background trials (?bg=). The rocks sit along the bottom; the cut-out has a clear sky, so the colour
+   behind it shows through. */
+.kl-hero-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.kl-hero-bg img {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: auto;
+}
+/* rock: the photo as it is, black sky and all. */
+.kl-hero[data-bg="rock"] {
+	background: #000;
+}
+.kl-hero[data-bg="rock"] .kl-hero-bg img {
+	height: 100%;
+	object-fit: cover;
+	object-position: center bottom;
+}
+/* fade: white under the navbar, fading straight down to near-black behind the rocks. */
+.kl-hero[data-bg="fade"] {
+	background: linear-gradient(to bottom, #fff 0%, #fff 12%, #d6d5d2 34%, #8a8986 54%, #3a3937 70%, #0f0e0d 84%, #0a0908 100%);
+}
+/* glow: one light from the top centre, white under the navbar, falling off to dark at the sides and floor. */
+.kl-hero[data-bg="glow"] {
+	background: radial-gradient(ellipse 70% 85% at 50% 0%, #fff 0%, #ecebe8 22%, #a9a8a5 46%, #4a4947 68%, #161514 86%, #0a0908 100%);
+}
+/* Phones: full width would leave a thin strip of rock, so keep them a set height and crop the sides. */
+@media (max-width: 640px) {
+	.kl-hero:not([data-bg="rock"]) .kl-hero-bg img {
+		left: 50%;
+		width: auto;
+		max-width: none;
+		height: 30svh;
+		translate: -50% 0;
+	}
+	/* The screen is tall, so the light reaches further down: the rocks sit on grey, not on black. */
+	.kl-hero[data-bg="fade"] {
+		background: linear-gradient(to bottom, #fff 0%, #fff 10%, #dcdbd8 32%, #a3a29f 52%, #6a6966 68%, #2e2d2b 84%, #0a0908 100%);
+	}
+	.kl-hero[data-bg="glow"] {
+		background: radial-gradient(ellipse 120% 85% at 50% 0%, #fff 0%, #ecebe8 25%, #b4b3b0 50%, #6f6e6b 70%, #2e2d2b 88%, #0a0908 100%);
+	}
+}
+/* A little shade along the floor so the copy reads over the rocks. */
+.kl-hero-bg::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 32%;
+	background: linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
+}
+/* On the dark trials the copy turns white and the floor shadow goes (the pod floats over rocks). */
+.kl-hero:not([data-bg="plain"]) .kl-hero-h1 {
+	color: #fff;
+}
+.kl-hero:not([data-bg="plain"]) .kl-hero-line {
+	color: rgb(255 255 255 / 0.72);
+}
+.kl-hero:not([data-bg="plain"]) .kl-hero-shadow {
+	display: none;
 }
 /* Headline bottom left, one line bottom right. */
 .kl-hero-copy {
 	position: absolute;
+	z-index: 1;
 	inset-inline: var(--kl-gutter);
 	bottom: clamp(28px, 5vh, 56px);
 	display: flex;
@@ -1268,23 +1353,6 @@
 	font-size: 15px;
 	line-height: 1.45;
 	color: var(--kl-ink-2);
-}
-.kl-hero-float {
-	position: absolute;
-	inset: 0;
-}
-/* Drawn above the loop: the video is opaque white, so underneath it the shadow would be hidden. */
-.kl-hero-shadow {
-	position: absolute;
-	z-index: 1;
-	left: 50%;
-	bottom: 15%;
-	width: 56%;
-	height: 9%;
-	translate: -50% 0;
-	border-radius: 50%;
-	background: radial-gradient(closest-side, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0));
-	filter: blur(4px);
 }
 /* Pre-order pod: idle float. The pod rises and tilts a touch; the shadow below tightens and fades as it
    rises. The render (product-render_hero) is pod only, no baked shadow; the pod spans 9–85% of its 4:3
@@ -1378,7 +1446,7 @@
 		translate: 0 -6svh;
 	}
 	.kl-hero-render {
-		width: min(78vw, 360px);
+		width: min(92vw, 420px);
 	}
 	.kl-hero-copy {
 		flex-direction: column;

@@ -5,23 +5,17 @@ export const specs = {
 	label: "Specs",
 	headline: "The spec sheet.",
 	targetTag: "target",
+	allTargetTag: "All values are targets",
 	todoValue: "TBA",
-	note: "Kin is in active development. Values tagged target are design goals, not measurements, and may change.",
+	note: "Kin is in active development. Targets are design goals, not measurements, and may change.",
+	// Five cells: two beside the image and three under it on desktop. Related specs share a cell.
+	// `icon` picks the cell's icon from specIcons (defaults to the label).
 	rows: [
-		{ label: "Size", value: "~36 × 60 mm", target: true },
-		{
-			label: "Mounting",
-			value: "Magnetic. V-groove for barbells, flat magnetic base for weight stacks",
-			target: true,
-		},
-		{ label: "Sensors", value: "6-axis IMU", target: true }, // TODO confirm
-		{ label: "Connectivity", value: "Bluetooth Low Energy", target: true },
-		{ label: "Battery", value: "~10 one-hour sessions per charge", target: true },
-		{ label: "Charging", value: "USB-C", target: true },
-		{ label: "Controls", value: "None. Wakes from the app.", target: true },
-		{ label: "Updates", value: "Over-the-air via the app", target: true },
-		{ label: "App", value: "iOS and Android", target: true },
-		{ label: "Weight", value: "", target: true }, // TODO
-		{ label: "In the box", value: "Kin, USB-C cable, lanyard", target: true }, // TODO confirm
-	],
+		{ label: "Size and weight", icon: "Size", value: "~36 × 60 mm · weight TBA", target: true }, // TODO weight
+		{ label: "Mounting", value: "Magnetic: a V-groove for barbells, a flat base for weight stacks", target: true },
+		{ label: "Sensor and radio", icon: "Sensors", value: "6-axis IMU · Bluetooth Low Energy", target: true }, // TODO confirm IMU
+		{ label: "Battery", value: "~10 one-hour sessions per charge · charges over USB-C", target: true },
+		{ label: "App", value: "iOS and Android. No buttons: Kin wakes from the app and updates over the air.", target: true },
+	] as { label: string; icon?: string; value: string; target: boolean }[],
+	inBox: "In the box: Kin, USB-C cable, lanyard.", // TODO confirm
 };
