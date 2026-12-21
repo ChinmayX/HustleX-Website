@@ -5,38 +5,9 @@ import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
-import { fitCopy, modesCopy } from "@/kin/content/landing";
+import { modesCopy } from "@/kin/content/landing";
 
 import { Chip } from "./icons";
-
-/* ── Fit: the two snap loops, barbell and weight stack, side by side ──── */
-
-export const Fit = () => (
-	<section id={fitCopy.id} className="kl-fit" aria-labelledby="kl-fit-title">
-		<div className="kl-wrap">
-			<div className="kl-fit-head">
-				<h2 id="kl-fit-title" className="kl-h2">
-					{fitCopy.title}
-				</h2>
-				<p className="kl-body">{fitCopy.body}</p>
-			</div>
-			<div className="kl-fit-grid">
-				{fitCopy.items.map(it => (
-					<figure key={it.label}>
-						<div className="kl-fit-media">
-							<MediaSlot id={it.slot} fill />
-						</div>
-						<figcaption>
-							<p className="kl-mono text-[var(--kl-dim)] mb-2">{it.label}</p>
-							<h3 className="kl-h3 mb-2">{it.title}</h3>
-							<p className="kl-body max-w-[40ch]">{it.text}</p>
-						</figcaption>
-					</figure>
-				))}
-			</div>
-		</div>
-	</section>
-);
 
 /* ── Modes: pinned full-bleed photo, accordion on the left, UI chip on the photo ── */
 

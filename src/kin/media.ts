@@ -39,13 +39,13 @@ export type FramesAsset = {
 	kind: "frames";
 	/** Path pattern with {i} (1-based, zero-padded to `pad`), e.g. "/kin/media/clip-barbell-sequence/f-{i}.webp". */
 	pattern: string;
-	/** Optional low-res pattern, loaded first for fast scrubbing. */
-	lowResPattern?: string;
 	count: number;
 	pad?: number;
 	poster: string;
+	/** Where the subject sits across the frame, 0–1 (default 0.5). The crop keeps it in place on narrow windows. */
+	focus?: number;
 	/** Optional mobile frames (smaller crop). */
-	mobile?: { pattern: string; lowResPattern?: string; count: number; poster: string };
+	mobile?: { pattern: string; count: number; poster: string };
 	/** Fallback loop for low-power / mobile devices. */
 	fallbackLoop?: { mp4: string; webm?: string };
 };
@@ -180,6 +180,25 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		asset: snap("snap-stack"),
 	},
+	// One continuous take from the Kin repo, software/design/renders (kin_scroll.py, encode_scroll.mjs): transparent
+	// frames, the section draws the glow behind them. Beats (frames) are in FitScroll.tsx.
+	"fit-sequence": {
+		type: "scroll sequence",
+		recommended: "240 transparent WebP frames 1600×900, pod at 65.5 % of the width, + the same at 720×900 for phones",
+		description: "Kin turns, snaps onto a barbell, lifts off, lands on a weight stack and rides it up",
+		alt: "Kin turns to show its V-groove, snaps onto a barbell, lifts off, then lands on the top plate of a weight stack and rides it up",
+		asset: {
+			kind: "frames",
+			pattern: "/kin/media/fit-sequence/d/f-{i}.webp",
+			count: 240,
+			poster: "/kin/media/fit-sequence/poster.webp",
+			focus: 0.655,
+			mobile: { pattern: "/kin/media/fit-sequence/m/f-{i}.webp", count: 240, poster: "/kin/media/fit-sequence/poster-m.webp" },
+		},
+	},
+	// Stills from the same take, for reduced motion and data saver.
+	"fit-still-bar": still("Kin seated on a barbell", "still-bar"),
+	"fit-still-stack": still("Kin on the top plate of a weight stack", "still-stack"),
 	"how-clip": {
 		type: "video loop",
 		aspect: { desktop: [1, 1] },
@@ -366,6 +385,17 @@ function render(slot: string, name: string): ImageAsset {
 function snap(slot: string): VideoAsset {
 	const base = `/kin/media/${slot}/${slot}`;
 	return { kind: "video", mp4: `${base}-1080.mp4`, poster: `${base}-poster.webp` };
+}
+
+function still(alt: string, name: string): MediaSlotDef {
+	return {
+		type: "image",
+		aspect: { desktop: [1, 1] },
+		recommended: "1080×1080 transparent WebP",
+		description: alt,
+		alt,
+		asset: { kind: "image", src: `/kin/media/fit-sequence/${name}.webp`, width: 1080, height: 1080 },
+	};
 }
 
 function buildLog(): MediaSlotDef {

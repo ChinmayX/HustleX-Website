@@ -1,6 +1,7 @@
 import { AppSection } from "@/kin/components/landing/AppSection";
 import { Faq, LandingFooter, Preorder, Specs, Thesis } from "@/kin/components/landing/Bottom";
-import { Fit, Modes } from "@/kin/components/landing/Middle";
+import { Fit } from "@/kin/components/landing/FitScroll";
+import { Modes } from "@/kin/components/landing/Middle";
 import { Hero, LandingNav, Statement } from "@/kin/components/landing/Top";
 import { kinConfig, kinUrl } from "@/kin/config";
 import { faq } from "@/kin/content/faq";

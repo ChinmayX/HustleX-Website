@@ -55,23 +55,38 @@ export const filmCopy = {
 export const statementCopy =
 	"Kin is a small magnetic tracker that clips onto your bar and logs every set for you: reps, bar speed and range of motion, while you just lift.";
 
-/** Bar or stack. Takes the #how anchor that the nav and footer "How it works" links point at. */
+/**
+ * Bar or stack: one scroll-scrubbed take (FitScroll.tsx). Takes the #how anchor that the nav and footer
+ * "How it works" links point at. Each beat's captions light up in turn; the timing is in FitScroll.tsx.
+ */
 export const fitCopy = {
 	id: "how",
-	title: "On the bar or on the stack",
-	body: "Magnets and a V-groove seat Kin in a second. Lift it off when you're done; there's nothing to tighten.",
-	items: [
+	slot: "fit-sequence" as SlotId,
+	/** Shown instead of the take under reduced motion or data saver. */
+	stills: ["fit-still-bar", "fit-still-stack"] as SlotId[],
+	tracks: ["Barbell", "Weight stack"],
+	beats: [
 		{
-			label: "Barbell",
-			title: "Seats in the V-groove",
-			text: "Squat, bench, deadlift, press, rows. The groove centres Kin on the bar and the magnets hold it there.",
-			slot: "snap-barbell" as SlotId,
+			title: "On the bar or on the stack",
+			captions: ["Magnets and a V-groove seat Kin in a second."],
 		},
 		{
-			label: "Weight stack",
+			title: "Seats in the V-groove",
+			captions: [
+				"The groove centres Kin on the bar and the magnets hold it there.",
+				"Squat, bench, deadlift, press, rows.",
+			],
+		},
+		{
+			title: "Lift it off when you're done",
+			captions: ["There's nothing to tighten."],
+		},
+		{
 			title: "Sits on the top plate",
-			text: "Lat pulldown, cable rows, leg press, chest press. On a machine, Kin rides the stack the way it rides the bar.",
-			slot: "snap-stack" as SlotId,
+			captions: [
+				"Lat pulldown, cable rows, leg press, chest press.",
+				"On a machine, Kin rides the stack the way it rides the bar.",
+			],
 		},
 	],
 };
