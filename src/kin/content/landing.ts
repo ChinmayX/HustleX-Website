@@ -59,36 +59,39 @@ export const statementCopy =
  * Bar or stack: one scroll-scrubbed take (FitScroll.tsx). Takes the #how anchor that the nav and footer
  * "How it works" links point at. Each beat's captions light up in turn; the timing is in FitScroll.tsx.
  */
+type FitBeat = { title?: string; lead?: string; captions: string[] };
+
 export const fitCopy = {
 	id: "how",
 	slot: "fit-sequence" as SlotId,
 	/** Shown instead of the take under reduced motion or data saver. */
 	stills: ["fit-still-bar", "fit-still-stack"] as SlotId[],
-	tracks: ["Barbell", "Weight stack"],
-	beats: [
-		{
-			title: "On the bar or on the stack",
-			captions: ["Magnets and a V-groove seat Kin in a second."],
+	title: "On the bar or on the stack",
+	callouts: { groove: "V-groove", magnets: "Magnets" },
+	beats: {
+		groove: {
+			lead: "Magnets and a V-groove seat Kin in a second.",
+			captions: [],
 		},
-		{
+		bar: {
 			title: "Seats in the V-groove",
 			captions: [
 				"The groove centres Kin on the bar and the magnets hold it there.",
 				"Squat, bench, deadlift, press, rows.",
 			],
 		},
-		{
+		leap: {
 			title: "Lift it off when you're done",
 			captions: ["There's nothing to tighten."],
 		},
-		{
+		stack: {
 			title: "Sits on the top plate",
 			captions: [
 				"Lat pulldown, cable rows, leg press, chest press.",
 				"On a machine, Kin rides the stack the way it rides the bar.",
 			],
 		},
-	],
+	} satisfies Record<string, FitBeat> as Record<"groove" | "bar" | "leap" | "stack", FitBeat>,
 };
 
 export const modesCopy = {

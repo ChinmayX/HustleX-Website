@@ -581,8 +581,17 @@
 
 .kl-fit {
 	position: relative;
-	height: 620vh;
-	--fit-x: 65.5%; /* the pod's place across the frame */
+	height: 700vh;
+	background: var(--kl-fit-bg);
+	--kl-fit-bg: #050607;
+}
+/* The section's black is neutral, the page's is a touch warm: ease from one to the other. */
+.kl-fit::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 60vh;
+	background: linear-gradient(to bottom, var(--kin-bg), transparent);
 }
 .kl-fit-sticky {
 	position: sticky;
@@ -595,127 +604,183 @@
 	position: absolute;
 	inset: 0;
 }
-/* The room behind Kin. The frames are transparent, so this carries all of the backdrop. */
-.kl-fit-glow {
+/* Backdrop: black overhead, falling to a cool horizon low in the frame. The frames are transparent, so this is all of
+   the room there is. FitScroll fades and opens it with the beats. */
+.kl-fit-horizon {
 	position: absolute;
 	inset: 0;
+	transform-origin: 50% 100%;
 	background:
-		radial-gradient(46% 62% at var(--fit-x) 47%, rgb(92 80 66 / 0.42), rgb(58 51 44 / 0.2) 45%, transparent 100%),
-		radial-gradient(75% 90% at var(--fit-x) 50%, rgb(60 58 56 / 0.28), transparent 100%);
+		radial-gradient(70% 34% at 62% 88%, rgb(150 176 200 / 0.3), transparent 100%),
+		linear-gradient(
+			to bottom,
+			rgb(20 27 34 / 0) 18%,
+			rgb(20 27 34 / 0.55) 44%,
+			rgb(38 50 62 / 0.85) 66%,
+			rgb(70 90 108 / 0.95) 86%,
+			rgb(84 106 126) 100%
+		);
 }
-/* Fine static grain: dithers the glow so the dark gradient doesn't band. */
-.kl-fit-glow::after {
+/* Fine static grain: dithers the gradient so it doesn't band. */
+.kl-fit-horizon::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	opacity: 0.045;
+	opacity: 0.05;
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* Dissolves every edge of the frame into the page, and quiets the left for the copy. */
+.kl-fit-contact {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(38% 16% at 62% 56%, rgb(206 226 245 / 0.42), rgb(150 180 208 / 0.12) 55%, transparent 100%);
+}
+/* The floor of the frame always falls back to black: props are cut off softly and the next section joins without a seam. */
 .kl-fit-shade {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
 	background:
-		linear-gradient(to right, var(--kin-bg) 4%, rgb(10 9 8 / 0.82) 20%, rgb(10 9 8 / 0) 46%),
-		linear-gradient(to left, var(--kin-bg), rgb(10 9 8 / 0) 14%),
-		linear-gradient(to bottom, var(--kin-bg), rgb(10 9 8 / 0) 20%),
-		linear-gradient(to top, var(--kin-bg), rgb(10 9 8 / 0) 24%);
+		linear-gradient(to top, var(--kl-fit-bg), rgb(5 6 7 / 0) 20%),
+		linear-gradient(to right, rgb(5 6 7 / 0.55), rgb(5 6 7 / 0) 42%);
+	/* starts from nothing, so the section has no top edge while it scrolls in */
+	mask-image: linear-gradient(to bottom, transparent, #000 14%);
 }
-.kl-fit-content {
-	position: relative;
-	height: 100%;
+
+.kl-fit-cover {
+	display: none;
 }
-.kl-fit-beats {
-	position: absolute;
-	left: var(--kl-gutter);
-	top: 27%;
-	width: min(35%, 460px);
-	display: grid;
-}
-.kl-fit-beat {
-	grid-area: 1 / 1;
-	will-change: transform, opacity;
-}
-.kl-fit-title {
+
+.kl-fit-title,
+.kl-fit-intro {
 	font-family: var(--ff-display), system-ui, sans-serif;
 	font-weight: 200;
 	color: #fff;
-	font-size: clamp(38px, 4.5vw, 66px);
-	line-height: 1.02;
 	letter-spacing: -0.045em;
 	margin: 0;
 	text-wrap: balance;
 }
-.kl-fit-rule {
-	display: block;
-	height: 1px;
-	margin-block: clamp(20px, 2vw, 30px) 18px;
-	background: rgb(255 255 255 / 0.28);
-	transform-origin: left;
+.kl-fit-intro {
+	position: absolute;
+	inset: 15% 0 auto;
+	margin-inline: auto;
+	width: min(92vw, 11em);
+	text-align: center;
+	font-size: clamp(48px, 6.6vw, 108px);
+	line-height: 0.98;
+}
+.kl-fit-title {
+	font-size: clamp(36px, 4.3vw, 68px);
+	line-height: 1.02;
+}
+.kl-fit-lead {
+	margin: 0;
+	color: #fff;
+	font-size: clamp(21px, 1.9vw, 30px);
+	font-weight: 300;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
 }
 .kl-fit-captions {
 	display: grid;
-	gap: 12px;
-	max-width: 34ch;
+	gap: 10px;
+	max-width: 32ch;
+	margin-top: clamp(18px, 1.8vw, 28px);
 	font-size: 15px;
 	line-height: 1.5;
-	color: #dddbd6;
+	color: #c9ced3;
 	text-wrap: pretty;
 }
-.kl-fit-tracks {
+/* Each beat puts its copy where that shot leaves room. */
+.kl-fit-beat {
 	position: absolute;
 	left: var(--kl-gutter);
-	bottom: 40px;
+	width: min(30vw, 520px);
+	will-change: transform, opacity;
+}
+.kl-fit-beat[data-beat="groove"] {
+	bottom: 13%;
+	width: min(24vw, 400px);
+}
+.kl-fit-beat[data-beat="bar"] {
+	top: 19%;
+}
+.kl-fit-beat[data-beat="leap"] {
+	right: var(--kl-gutter);
+	bottom: 15%;
+	width: auto;
 	display: flex;
-	gap: 20px;
+	align-items: flex-end;
+	justify-content: space-between;
 }
-.kl-fit-tracks li {
-	display: grid;
-	gap: 10px;
-	width: 112px;
-	color: #fff;
+.kl-fit-beat[data-beat="leap"] .kl-fit-title {
+	width: min(25vw, 440px);
 }
-.kl-fit-tracks i {
-	display: block;
-	height: 1px;
-	background: rgb(255 255 255 / 0.22);
+.kl-fit-beat[data-beat="leap"] .kl-fit-captions {
+	width: min(20vw, 260px);
+	margin: 0 0 0.5em;
 }
-.kl-fit-tracks b {
-	display: block;
+.kl-fit-beat[data-beat="stack"] {
+	bottom: 18%;
+}
+.kl-fit-callouts {
+	position: absolute;
+	inset: 0;
+	width: 100%;
 	height: 100%;
-	background: #fff;
-	transform-origin: left;
+	pointer-events: none;
 }
 
-@media (max-width: 767px) {
+/* Portrait screens have their own framing of the take: Kin in the lower two thirds, copy above it. */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
 	.kl-fit {
-		height: 520vh;
-		--fit-x: 50%;
-	}
-	/* Copy on top, the take in the lower part, cropped around the pod. */
-	.kl-fit-stage {
-		top: 34%;
+		height: 600vh;
 	}
 	.kl-fit-shade {
-		top: 34%;
 		background:
-			linear-gradient(to bottom, var(--kin-bg), rgb(10 9 8 / 0) 22%),
-			linear-gradient(to top, var(--kin-bg) 4%, rgb(10 9 8 / 0) 30%);
+			linear-gradient(to top, var(--kl-fit-bg), rgb(5 6 7 / 0) 16%),
+			linear-gradient(to bottom, rgb(5 6 7 / 0.7) 12%, rgb(5 6 7 / 0) 42%);
 	}
-	.kl-fit-beats {
-		top: 104px;
+	.kl-fit-horizon {
+		background: linear-gradient(
+			to bottom,
+			rgb(20 27 34 / 0) 26%,
+			rgb(20 27 34 / 0.6) 48%,
+			rgb(38 50 62 / 0.85) 68%,
+			rgb(78 99 118) 100%
+		);
+	}
+	.kl-fit-contact {
+		background: radial-gradient(70% 12% at 50% 62%, rgb(206 226 245 / 0.42), transparent 100%);
+	}
+	.kl-fit-intro {
+		inset-block-start: 116px;
+	}
+	.kl-fit-beat,
+	.kl-fit-beat[data-beat] {
+		inset: 108px var(--kl-gutter) auto;
 		width: auto;
-		right: var(--kl-gutter);
 	}
-	.kl-fit-rule {
-		margin-block: 16px 14px;
+	.kl-fit-beat[data-beat="leap"] {
+		display: block;
 	}
-	.kl-fit-captions {
-		gap: 6px;
+	.kl-fit-beat[data-beat="leap"] .kl-fit-title,
+	.kl-fit-beat[data-beat="leap"] .kl-fit-captions {
+		width: auto;
 	}
-	.kl-fit-tracks {
-		bottom: 28px;
+	.kl-fit-beat .kl-fit-captions,
+	.kl-fit-beat[data-beat="leap"] .kl-fit-captions {
+		margin-top: 14px;
+	}
+	.kl-fit-callouts {
+		display: none;
+	}
+	.kl-fit-cover {
+		display: block;
+		position: absolute;
+		inset: 0 0 auto;
+		height: 50%;
+		background: linear-gradient(to bottom, rgb(5 6 7 / 0.9) 50%, rgb(5 6 7 / 0));
 	}
 }
 
@@ -723,6 +788,9 @@
 .kl-fit[data-static] {
 	height: auto;
 	padding-block: clamp(80px, 10vw, 140px);
+}
+.kl-fit[data-static] .kl-wrap {
+	position: relative;
 }
 .kl-fit-grid {
 	display: grid;
@@ -740,7 +808,7 @@
 	overflow: hidden;
 	margin-bottom: 20px;
 	border-radius: 4px;
-	background: radial-gradient(60% 60% at 50% 48%, #2b2723, #12110f 100%);
+	background: linear-gradient(to bottom, #07090b 20%, #1a222a 62%, #3f5161 100%);
 }
 
 /* ── Modes (pinned, photo + accordion) ───────────────────────────────────── */

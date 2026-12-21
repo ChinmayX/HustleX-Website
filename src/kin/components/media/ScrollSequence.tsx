@@ -8,6 +8,9 @@ import type { FramesAsset, ScrubVideoAsset } from "@/kin/media";
 
 const framePath = (pattern: string, i: number, pad = 4) => pattern.replace("{i}", String(i + 1).padStart(pad, "0"));
 
+/** When a sequence's phone frames are used, unless the asset says otherwise. */
+const MOBILE = "(max-width: 767px)";
+
 /** Full-size frames kept decoded on each side of the current one. Every other frame waits as a compressed blob. */
 const WINDOW = 12;
 /** Every COARSE-th frame also stays decoded at a small size, so a fast flick never shows a gap. */
@@ -204,7 +207,7 @@ const FrameScrubber = ({
 	useEffect(() => {
 		const canvas = canvasRef.current;
 		if (!canvas) return;
-		const mq = window.matchMedia("(max-width: 767px)");
+		const mq = window.matchMedia(asset.mobile?.media ?? MOBILE);
 		let teardown = () => {};
 		const mount = () => {
 			teardown();
@@ -245,7 +248,7 @@ const FrameScrubber = ({
 	return (
 		<>
 			<picture>
-				{asset.mobile && <source media="(max-width: 767px)" srcSet={asset.mobile.poster} />}
+				{asset.mobile && <source media={asset.mobile.media ?? MOBILE} srcSet={asset.mobile.poster} />}
 				{/* eslint-disable-next-line @next/next/no-img-element */}
 				<img
 					src={asset.poster}

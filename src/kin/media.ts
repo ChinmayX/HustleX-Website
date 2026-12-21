@@ -44,8 +44,8 @@ export type FramesAsset = {
 	poster: string;
 	/** Where the subject sits across the frame, 0–1 (default 0.5). The crop keeps it in place on narrow windows. */
 	focus?: number;
-	/** Optional mobile frames (smaller crop). */
-	mobile?: { pattern: string; count: number; poster: string };
+	/** Optional frames for phones, used when `media` matches (default: max-width 767px). */
+	mobile?: { pattern: string; count: number; poster: string; media?: string };
 	/** Fallback loop for low-power / mobile devices. */
 	fallbackLoop?: { mp4: string; webm?: string };
 };
@@ -181,19 +181,24 @@ const slots = {
 		asset: snap("snap-stack"),
 	},
 	// One continuous take from the Kin repo, software/design/renders (kin_scroll.py, encode_scroll.mjs): transparent
-	// frames, the section draws the glow behind them. Beats (frames) are in FitScroll.tsx.
+	// frames, the section draws the backdrop behind them. Beats (frames) are in FitScroll.tsx.
 	"fit-sequence": {
 		type: "scroll sequence",
-		recommended: "240 transparent WebP frames 1600×900, pod at 65.5 % of the width, + the same at 720×900 for phones",
-		description: "Kin turns, snaps onto a barbell, lifts off, lands on a weight stack and rides it up",
-		alt: "Kin turns to show its V-groove, snaps onto a barbell, lifts off, then lands on the top plate of a weight stack and rides it up",
+		recommended: "300 transparent WebP frames 1600×900, + the same take framed at 720×1280 for portrait screens",
+		description: "Kin turns over, snaps onto a barbell, leaps off, lands on a weight stack and rides it up",
+		alt: "Kin turns over to show its V-groove, snaps onto a barbell, lifts off, then lands on the top plate of a weight stack and rides it up",
 		asset: {
 			kind: "frames",
 			pattern: "/kin/media/fit-sequence/d/f-{i}.webp",
-			count: 240,
+			count: 300,
 			poster: "/kin/media/fit-sequence/poster.webp",
-			focus: 0.655,
-			mobile: { pattern: "/kin/media/fit-sequence/m/f-{i}.webp", count: 240, poster: "/kin/media/fit-sequence/poster-m.webp" },
+			focus: 0.6,
+			mobile: {
+				pattern: "/kin/media/fit-sequence/m/f-{i}.webp",
+				count: 300,
+				poster: "/kin/media/fit-sequence/poster-m.webp",
+				media: "(max-width: 767px), (max-aspect-ratio: 1/1)",
+			},
 		},
 	},
 	// Stills from the same take, for reduced motion and data saver.
