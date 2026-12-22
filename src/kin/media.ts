@@ -42,6 +42,9 @@ export type FramesAsset = {
 	count: number;
 	pad?: number;
 	poster: string;
+	/** Download order: "coarse" (default) fetches every 8th frame first so a scrub works early; "linear" fetches
+	 * from the first frame on, for a take that plays from the start. */
+	order?: "coarse" | "linear";
 	/** Where the subject sits across the frame, 0–1 (default 0.5). The crop keeps it in place on narrow windows. */
 	focus?: number;
 	/** Optional frames for phones, used when `media` matches (default: max-width 767px). */
@@ -201,24 +204,38 @@ const slots = {
 			},
 		},
 	},
-	// First screen, from the Kin repo's software/design/renders/kin_hero.py: opaque frames, 1-60 play on load,
-	// the rest are scrubbed by scroll. DRAFT frames (half resolution) until the look is approved.
+	// First screen, from the Kin repo's software/design/renders/kin_hero.py: opaque frames, 1-60 play once (the
+	// silhouette, then the light), 60-156 loop (the float). DRAFT frames (half resolution) until the look is approved.
 	"hero-sequence": {
-		type: "scroll sequence",
-		recommended: "150 WebP frames 1600×900, + the same take framed at 720×1280 for portrait screens",
-		description: "Kin on a black floor, found by a sweep of light; scroll pushes in onto the logo",
-		alt: "Kin lying on a dark reflective floor, lit by a strip of light that runs along it",
+		type: "image sequence",
+		recommended: "156 WebP frames 1600×900, + the same take framed at 720×1280 for portrait screens",
+		description: "Kin from above as a silhouette on a pool of light, revealed by a sweep of light, then floating",
+		alt: "Kin seen from above, a black silhouette on a pool of light, then lit and hovering just off the floor",
 		asset: {
 			kind: "frames",
 			pattern: "/kin/media/hero-sequence/d/f-{i}.webp",
-			count: 150,
+			count: 156,
+			order: "linear",
 			poster: "/kin/media/hero-sequence/poster.webp",
 			mobile: {
 				pattern: "/kin/media/hero-sequence/m/f-{i}.webp",
-				count: 150,
+				count: 156,
 				poster: "/kin/media/hero-sequence/poster-m.webp",
 				media: "(max-width: 767px), (max-aspect-ratio: 1/1)",
 			},
+		},
+	},
+	"hero-still": {
+		type: "image",
+		recommended: "1600×900 WebP + 720×1280 for phones: the hero take's resting frame",
+		description: "Kin lit, from above, on a pool of light",
+		alt: "Kin seen from above, lit, on a pool of light on a dark floor",
+		asset: {
+			kind: "image",
+			src: "/kin/media/hero-sequence/still.webp",
+			width: 1600,
+			height: 900,
+			mobile: { src: "/kin/media/hero-sequence/still-m.webp", width: 720, height: 1280 },
 		},
 	},
 	// Stills from the same take, for reduced motion and data saver.

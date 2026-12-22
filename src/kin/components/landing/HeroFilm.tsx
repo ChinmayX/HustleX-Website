@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 
 import { Words } from "@/kin/components/landing/FitScroll";
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
@@ -12,82 +12,112 @@ import { trackUI } from "@/kin/lib/analytics";
 import { useMotionPrefs } from "@/kin/lib/useMotionPrefs";
 
 /*
- * First screen: Kin on a black floor, found by a sweep of light. Frames 0-59 of the take play by themselves when the
- * page opens; scrolling then pushes in onto the logo and the light falls away into the black of the statement below.
- * Frame numbers match INTRO and FRAMES in the Kin repo's software/design/renders/kin_hero.py.
+ * First screen: straight down on Kin as a silhouette on a pool of light, a sweep of light reveals it, then it floats.
+ * Frames 1-60 of the take play once, as soon as they have downloaded; frames 60-156 are a seamless 4 s float that
+ * loops for as long as the hero is on screen. Numbers match INTRO, LOOP and FPS in the Kin repo's
+ * software/design/renders/kin_hero.py. The copy doesn't wait for the frames.
  */
-const FRAMES = 150;
-const INTRO = 59;
-const INTRO_S = 2.8;
+const INTRO = 60;
+const LOOP = 96;
+const FRAMES = INTRO + LOOP;
+const FPS = 24;
+const LAST = FRAMES - 1;
 
-const Copy = ({ intro }: { intro: ReturnType<typeof useMotionValue<number>> }) => {
-	const after = useTransform(intro, [0.72, 1], [0, 1]);
-	const afterY = useTransform(intro, [0.72, 1], [12, 0]);
+const Copy = ({ shown }: { shown: MotionValue<number> }) => {
+	const foot = useTransform(shown, [0.7, 1], [0, 1]);
+	const footY = useTransform(shown, [0.7, 1], [12, 0]);
 	return (
-		<>
+		<div className="kl-film-copy">
 			<h1 id="kl-h1" className="kl-film-h1">
-				<Words at={intro} range={[0.12, 0.7]}>
+				<Words at={shown} range={[0, 0.62]}>
 					{heroCopy.h1}
 				</Words>
 			</h1>
-			<motion.div className="kl-film-foot" style={{ opacity: after, y: afterY }}>
+			<motion.div className="kl-film-foot" style={{ opacity: foot, y: footY }}>
 				<p>{heroCopy.line}</p>
 				<KinLink href="/pre-order" className="kl-btn kl-btn-light" onClick={() => trackUI("cta_reserve", { position: "hero" })}>
 					{heroCopy.cta}
 				</KinLink>
 				<small>{heroCopy.meta}</small>
 			</motion.div>
-		</>
+		</div>
 	);
 };
 
-const HeroPinned = () => {
+const HeroFilmMotion = () => {
 	const ref = useRef<HTMLElement>(null);
-	// 0 → 1 while the intro plays, once per page load.
-	const intro = useMotionValue(0);
+	// Which frame is shown, as 0-1 of the take (the frame player's input).
+	const progress = useMotionValue(0);
+	const shown = useMotionValue(0);
+	const [introIn, setIntroIn] = useState(false);
+
 	useEffect(() => {
-		const c = animate(intro, 1, { duration: INTRO_S, delay: 0.35, ease: [0.3, 0.1, 0.2, 1] });
+		const c = animate(shown, 1, { duration: 1.9, delay: 0.25, ease: [0.3, 0.1, 0.2, 1] });
 		return () => c.stop();
-	}, [intro]);
-	const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-	const scroll = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.35, restDelta: 0.00005 });
-	// The intro and the scroll add up, so scrolling during the intro never jumps.
-	const progress = useTransform(() => (intro.get() * INTRO + scroll.get() * (FRAMES - 1 - INTRO)) / (FRAMES - 1));
-	const copyOut = useTransform(scroll, [0, 0.35], [1, 0]);
-	const copyY = useTransform(scroll, [0, 0.35], [0, -60]);
-	// The take ends on pure black; the page's black is a touch warm. Ease into it before the statement.
-	const toPage = useTransform(scroll, [0.82, 1], [0, 1]);
+	}, [shown]);
+
+	// The intro, once its frames are in; then the float, while the hero is on screen.
+	useEffect(() => {
+		if (!introIn) return;
+		let raf = 0;
+		let visible = true;
+		let loopStart = 0;
+		const intro = animate(0, INTRO - 1, {
+			duration: (INTRO - 1) / FPS,
+			ease: "linear",
+			onUpdate: f => progress.set(f / LAST),
+			onComplete: () => {
+				loopStart = performance.now();
+				raf = requestAnimationFrame(tick);
+			},
+		});
+		const tick = (now: number) => {
+			// Frame 156 is the same picture as frame 60, so the loop runs 60 → 156 and wraps without a seam.
+			const f = INTRO - 1 + (((now - loopStart) / 1000) * FPS) % LOOP;
+			progress.set(f / LAST);
+			if (visible) raf = requestAnimationFrame(tick);
+		};
+		const io = new IntersectionObserver(([e]) => {
+			const was = visible;
+			visible = e.isIntersecting;
+			if (visible && !was && loopStart) raf = requestAnimationFrame(tick);
+		});
+		if (ref.current) io.observe(ref.current);
+		return () => {
+			intro.stop();
+			cancelAnimationFrame(raf);
+			io.disconnect();
+		};
+	}, [introIn, progress]);
+
 	return (
 		<section ref={ref} className="kl-film" aria-labelledby="kl-h1">
-			<div className="kl-film-sticky">
-				<MediaSlot id={heroCopy.film} fill priority progress={progress} />
-				<div className="kl-film-shade" aria-hidden />
-				<motion.div className="kl-film-end" style={{ opacity: toPage }} aria-hidden />
-				<motion.div className="kl-film-copy" style={{ opacity: copyOut, y: copyY }}>
-					<Copy intro={intro} />
-				</motion.div>
-			</div>
+			<MediaSlot
+				id={heroCopy.film}
+				fill
+				priority
+				progress={progress}
+				onFramesLoaded={n => n >= INTRO && setIntroIn(true)}
+			/>
+			<div className="kl-film-shade" aria-hidden />
+			<Copy shown={shown} />
 		</section>
 	);
 };
 
-/** Reduced motion and data saver: the lit frame and the copy, no pinning. */
-const HeroStatic = () => {
-	const done = useMotionValue(1);
+/** Reduced motion, data saver, weak devices: the lit, resting frame and the copy. */
+const HeroFilmStill = () => {
+	const shown = useMotionValue(1);
 	return (
-		<section className="kl-film" data-static aria-labelledby="kl-h1">
-			<div className="kl-film-sticky">
-				<MediaSlot id={heroCopy.film} fill priority />
-				<div className="kl-film-shade" aria-hidden />
-				<div className="kl-film-copy">
-					<Copy intro={done} />
-				</div>
-			</div>
+		<section className="kl-film" aria-labelledby="kl-h1">
+			<MediaSlot id={heroCopy.still} fill priority sizes="100vw" />
+			<div className="kl-film-shade" aria-hidden />
+			<Copy shown={shown} />
 		</section>
 	);
 };
 
 export const HeroFilm = () => {
-	const { ready, reduced, saveData } = useMotionPrefs();
-	return ready && (reduced || saveData) ? <HeroStatic /> : <HeroPinned />;
+	const { ready, reduced, saveData, lowPower } = useMotionPrefs();
+	return ready && (reduced || saveData || lowPower) ? <HeroFilmStill /> : <HeroFilmMotion />;
 };

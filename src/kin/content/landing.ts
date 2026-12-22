@@ -45,8 +45,10 @@ export const heroCopy = {
 	/** The pod turning slowly in place (turntable loop). */
 	slot: "product-render" as SlotId,
 	watch: "Watch the launch video",
-	/** The lit hero (HeroFilm.tsx): its take, its button and the line under the button. */
+	/** The lit hero (HeroFilm.tsx): its take, its still, its button and the line under the button. */
 	film: "hero-sequence" as SlotId,
+	/** Shown instead under reduced motion or data saver. */
+	still: "hero-still" as SlotId,
 	cta: `Reserve for ${reserve}`,
 	meta: `Founders price ${founder} for the first ${kinConfig.founderBatchSize} · refundable`,
 };

@@ -22,6 +22,8 @@ type Props = {
 	active?: boolean;
 	/** Scroll sequences: 0–1 scrub progress. */
 	progress?: MotionValue<number>;
+	/** Frame sequences: called with how many frames, from the first, are downloaded so far. */
+	onFramesLoaded?: (n: number) => void;
 	sizes?: string;
 };
 
@@ -30,7 +32,7 @@ type Props = {
  * Empty slot → labelled placeholder at the correct aspect ratio (no layout shift).
  * See src/kin/media.ts and docs/kin/MEDIA.md.
  */
-export const MediaSlot = ({ id, className = "", fill, priority, active, progress, sizes }: Props) => {
+export const MediaSlot = ({ id, className = "", fill, priority, active, progress, onFramesLoaded, sizes }: Props) => {
 	const def = media[id];
 	const a = def.aspect;
 	const style =
@@ -67,7 +69,7 @@ export const MediaSlot = ({ id, className = "", fill, priority, active, progress
 			case "frames":
 			case "scrub-video":
 				content = progress ? (
-					<ScrollSequence asset={asset} progress={progress} alt={def.alt} />
+					<ScrollSequence asset={asset} progress={progress} alt={def.alt} onLoaded={onFramesLoaded} />
 				) : asset.kind === "frames" && asset.fallbackLoop ? (
 					<VideoLoop
 						asset={{ kind: "video", poster: asset.poster, ...asset.fallbackLoop }}

@@ -39,16 +39,21 @@ class FramePlayer {
 		private count: number,
 		private focus: number,
 		private onFirstDraw: () => void,
+		private linear = false,
+		/** Called with how many frames, counted from the first, are downloaded so far. */
+		private onLoaded?: (n: number) => void,
 	) {
 		this.blobs = new Array(count).fill(null);
 		this.ctx = canvas.getContext("2d");
 	}
 
-	/** Coarse to fine: every 8th frame, then the 4ths, 2nds and the rest, so the whole range scrubs early. */
+	/** Coarse to fine: every 8th frame, then the 4ths, 2nds and the rest, so the whole range scrubs early.
+	 * Or front to back (`linear`), for a take that plays from its first frame. */
 	async load() {
 		if (this.started) return;
 		this.started = true;
-		const rank = (i: number) => (i % 8 === 0 ? 0 : i % 4 === 0 ? 1 : i % 2 === 0 ? 2 : 3);
+		const rank = (i: number) => (this.linear ? 0 : i % 8 === 0 ? 0 : i % 4 === 0 ? 1 : i % 2 === 0 ? 2 : 3);
+		let contiguous = 0;
 		const queue = [...Array(this.count).keys()].sort((a, b) => rank(a) - rank(b) || a - b);
 		const worker = async () => {
 			while (queue.length && !this.dead) {
@@ -59,6 +64,10 @@ class FramePlayer {
 					const blob = await res.blob();
 					if (this.dead) return;
 					this.blobs[i] = blob;
+					if (this.onLoaded && i === contiguous) {
+						while (contiguous < this.count && this.blobs[contiguous]) contiguous++;
+						this.onLoaded(contiguous);
+					}
 					if (i % COARSE === 0) {
 						const bmp = await createImageBitmap(blob, { resizeWidth: COARSE_WIDTH, resizeQuality: "medium" });
 						if (this.dead) return bmp.close();
@@ -194,12 +203,16 @@ const FrameScrubber = ({
 	asset,
 	progress,
 	alt,
+	onLoaded,
 }: {
 	asset: FramesAsset;
 	progress: MotionValue<number>;
 	alt: string;
+	onLoaded?: (n: number) => void;
 }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const onLoadedRef = useRef(onLoaded);
+	onLoadedRef.current = onLoaded;
 	const playerRef = useRef<FramePlayer | null>(null);
 	const [drawn, setDrawn] = useState(false);
 	const focus = asset.focus ?? 0.5;
@@ -219,6 +232,8 @@ const FrameScrubber = ({
 				src.count,
 				mobile ? 0.5 : focus,
 				() => setDrawn(true),
+				asset.order === "linear",
+				n => onLoadedRef.current?.(n),
 			);
 			playerRef.current = player;
 			player.resize();
@@ -306,13 +321,16 @@ export const ScrollSequence = ({
 	asset,
 	progress,
 	alt,
+	onLoaded,
 }: {
 	asset: FramesAsset | ScrubVideoAsset;
 	progress: MotionValue<number>;
 	alt: string;
+	/** Frame sequences only: how many frames, from the first, are downloaded so far. */
+	onLoaded?: (n: number) => void;
 }) =>
 	asset.kind === "frames" ? (
-		<FrameScrubber asset={asset} progress={progress} alt={alt} />
+		<FrameScrubber asset={asset} progress={progress} alt={alt} onLoaded={onLoaded} />
 	) : (
 		<VideoScrubber asset={asset} progress={progress} alt={alt} />
 	);
