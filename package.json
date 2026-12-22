@@ -5,7 +5,8 @@
 	"scripts": {
 		"dev": "next dev --turbopack",
 		"prod-build": "next build",
-		"prod-start": "next start"
+		"prod-start": "next start",
+		"postinstall": "node scripts/patch-next-font.cjs"
 	},
 	"dependencies": {
 		"@mdx-js/loader": "^3.1.0",
