@@ -34,7 +34,7 @@ const HORIZON = [
 const TAKE_IN = [0, 0.965];
 
 /** Words resolve one after the other out of a soft blur, scrubbed between two values of `at`. */
-const Words = ({ children, at, range }: { children: string; at: MotionValue<number>; range: [number, number] }) => {
+export const Words = ({ children, at, range }: { children: string; at: MotionValue<number>; range: [number, number] }) => {
 	const words = children.split(" ");
 	const step = (range[1] - range[0]) / (words.length + 2);
 	return words.map((w, i) => (

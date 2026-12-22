@@ -201,6 +201,26 @@ const slots = {
 			},
 		},
 	},
+	// First screen, from the Kin repo's software/design/renders/kin_hero.py: opaque frames, 1-60 play on load,
+	// the rest are scrubbed by scroll. DRAFT frames (half resolution) until the look is approved.
+	"hero-sequence": {
+		type: "scroll sequence",
+		recommended: "150 WebP frames 1600×900, + the same take framed at 720×1280 for portrait screens",
+		description: "Kin on a black floor, found by a sweep of light; scroll pushes in onto the logo",
+		alt: "Kin lying on a dark reflective floor, lit by a strip of light that runs along it",
+		asset: {
+			kind: "frames",
+			pattern: "/kin/media/hero-sequence/d/f-{i}.webp",
+			count: 150,
+			poster: "/kin/media/hero-sequence/poster.webp",
+			mobile: {
+				pattern: "/kin/media/hero-sequence/m/f-{i}.webp",
+				count: 150,
+				poster: "/kin/media/hero-sequence/poster-m.webp",
+				media: "(max-width: 767px), (max-aspect-ratio: 1/1)",
+			},
+		},
+	},
 	// Stills from the same take, for reduced motion and data saver.
 	"fit-still-bar": still("Kin seated on a barbell", "still-bar"),
 	"fit-still-stack": still("Kin on the top plate of a weight stack", "still-stack"),

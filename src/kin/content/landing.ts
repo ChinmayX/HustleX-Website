@@ -45,6 +45,10 @@ export const heroCopy = {
 	/** The pod turning slowly in place (turntable loop). */
 	slot: "product-render" as SlotId,
 	watch: "Watch the launch video",
+	/** The lit hero (HeroFilm.tsx): its take, its button and the line under the button. */
+	film: "hero-sequence" as SlotId,
+	cta: `Reserve for ${reserve}`,
+	meta: `Founders price ${founder} for the first ${kinConfig.founderBatchSize} · refundable`,
 };
 
 /** Launch-film lightbox. The hero button only shows once media["hero-film"] has a video. */
