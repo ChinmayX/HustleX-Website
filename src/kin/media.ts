@@ -39,13 +39,13 @@ export type FramesAsset = {
 	kind: "frames";
 	/** Path pattern with {i} (1-based, zero-padded to `pad`), e.g. "/kin/media/clip-barbell-sequence/f-{i}.webp". */
 	pattern: string;
-	/** Optional low-res pattern, loaded first for fast scrubbing. */
-	lowResPattern?: string;
 	count: number;
 	pad?: number;
 	poster: string;
-	/** Optional mobile frames (smaller crop). */
-	mobile?: { pattern: string; lowResPattern?: string; count: number; poster: string };
+	/** Where the subject sits across the frame, 0–1 (default 0.5). The crop keeps it in place on narrow windows. */
+	focus?: number;
+	/** Optional frames for phones, used when `media` matches (default: max-width 767px). */
+	mobile?: { pattern: string; count: number; poster: string; media?: string };
 	/** Fallback loop for low-power / mobile devices. */
 	fallbackLoop?: { mp4: string; webm?: string };
 };
@@ -152,6 +152,17 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		snapAt: 0.62,
 	},
+	// Turntable from the Kin repo, software/design/renders (kin_turntable.py): one slow turn, 288 frames,
+	// 24 fps, seamless, lit like product-render_hero. MP4 over white; the transparent frames stay in the Kin repo.
+	// Shown as the Tech specs image (the slot keeps its first name).
+	"hero-turntable": {
+		type: "video loop",
+		aspect: { desktop: [1, 1] },
+		recommended: "960×960 MP4 (H.264) on white · 12 s seamless turn · < 1.5 MB · poster",
+		description: "The pod turning slowly in place, its facet edges catching the light",
+		alt: "Kin, the clip-on strength tracker, turning slowly",
+		asset: { kind: "video", mp4: "/kin/media/hero-turntable/hero-turntable-960.mp4", poster: "/kin/media/hero-turntable/hero-turntable-poster.webp" },
+	},
 	// Snap loops from the Kin repo, software/design/renders (kin_loop.py): 120 frames, 30 fps, seamless.
 	"snap-barbell": {
 		type: "video loop",
@@ -169,6 +180,30 @@ const slots = {
 		alt: "Kin snapping onto a weight-stack plate",
 		asset: snap("snap-stack"),
 	},
+	// One continuous take from the Kin repo, software/design/renders (kin_scroll.py, encode_scroll.mjs): transparent
+	// frames, the section draws the backdrop behind them. Beats (frames) are in FitScroll.tsx.
+	"fit-sequence": {
+		type: "scroll sequence",
+		recommended: "300 transparent WebP frames 1600×900, + the same take framed at 720×1280 for portrait screens",
+		description: "Kin turns over, snaps onto a barbell, leaps off, lands on a weight stack and rides it up",
+		alt: "Kin turns over to show its V-groove, snaps onto a barbell, lifts off, then lands on the top plate of a weight stack and rides it up",
+		asset: {
+			kind: "frames",
+			pattern: "/kin/media/fit-sequence/d/f-{i}.webp",
+			count: 300,
+			poster: "/kin/media/fit-sequence/poster.webp",
+			focus: 0.6,
+			mobile: {
+				pattern: "/kin/media/fit-sequence/m/f-{i}.webp",
+				count: 300,
+				poster: "/kin/media/fit-sequence/poster-m.webp",
+				media: "(max-width: 767px), (max-aspect-ratio: 1/1)",
+			},
+		},
+	},
+	// Stills from the same take, for reduced motion and data saver.
+	"fit-still-bar": still("Kin seated on a barbell", "still-bar"),
+	"fit-still-stack": still("Kin on the top plate of a weight stack", "still-stack"),
 	"how-clip": {
 		type: "video loop",
 		aspect: { desktop: [1, 1] },
@@ -259,10 +294,10 @@ const slots = {
 	},
 	"product-render-preorder": {
 		type: "image",
-		recommended: "Transparent PNG/WebP, ~1600×1200, a second angle of the pod, soft contact shadow baked in",
-		description: "Kin product render for the pre-order section",
+		recommended: "Transparent PNG/WebP, ~1600×1200, pod only (no shadow)",
+		description: "Kin product render for the pre-order section: the hero still (product-render_hero). Pod only: the section draws its own shadow so the pod can float",
 		alt: "Kin, the clip-on strength tracker",
-		asset: render("product-render-preorder", "product-render_preorder"),
+		asset: render("product-render", "product-render_hero"),
 	},
 	"mode-reps": photo("Mid-squat, Kin on the bar, left third kept dark for text", "A lifter mid-squat with Kin on the bar"),
 	"mode-speed": photo("Bench press lockout, motion in the bar, left third dark", "A bench press with Kin on the bar"),
@@ -355,6 +390,17 @@ function render(slot: string, name: string): ImageAsset {
 function snap(slot: string): VideoAsset {
 	const base = `/kin/media/${slot}/${slot}`;
 	return { kind: "video", mp4: `${base}-1080.mp4`, poster: `${base}-poster.webp` };
+}
+
+function still(alt: string, name: string): MediaSlotDef {
+	return {
+		type: "image",
+		aspect: { desktop: [1, 1] },
+		recommended: "1080×1080 transparent WebP",
+		description: alt,
+		alt,
+		asset: { kind: "image", src: `/kin/media/fit-sequence/${name}.webp`, width: 1080, height: 1080 },
+	};
 }
 
 function buildLog(): MediaSlotDef {

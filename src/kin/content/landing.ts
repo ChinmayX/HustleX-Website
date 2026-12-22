@@ -38,10 +38,11 @@ export const navCopy = {
 };
 
 export const heroCopy = {
-	/** Visually hidden h1 for search and screen readers. */
-	h1: "Kin: every rep, logged",
-	/** The spaced wordmark, split around the product render. */
-	word: ["Kin", "Tracker"],
+	/** The page's h1, bottom left. */
+	h1: "Every rep, logged.",
+	/** One supporting line, bottom right. Keep it to what the spec sheet backs. */
+	line: "Clips onto your bar or weight stack and logs every set for you.",
+	/** The pod turning slowly in place (turntable loop). */
 	slot: "product-render" as SlotId,
 	watch: "Watch the launch video",
 };
@@ -54,25 +55,43 @@ export const filmCopy = {
 export const statementCopy =
 	"Kin is a small magnetic tracker that clips onto your bar and logs every set for you: reps, bar speed and range of motion, while you just lift.";
 
-/** Bar or stack. Takes the #how anchor that the nav and footer "How it works" links point at. */
+/**
+ * Bar or stack: one scroll-scrubbed take (FitScroll.tsx). Takes the #how anchor that the nav and footer
+ * "How it works" links point at. Each beat's captions light up in turn; the timing is in FitScroll.tsx.
+ */
+type FitBeat = { title?: string; lead?: string; captions: string[] };
+
 export const fitCopy = {
 	id: "how",
+	slot: "fit-sequence" as SlotId,
+	/** Shown instead of the take under reduced motion or data saver. */
+	stills: ["fit-still-bar", "fit-still-stack"] as SlotId[],
 	title: "On the bar or on the stack",
-	body: "Magnets and a V-groove seat Kin in a second. Lift it off when you're done; there's nothing to tighten.",
-	items: [
-		{
-			label: "Barbell",
+	callouts: { groove: "V-groove", magnets: "Magnets" },
+	beats: {
+		groove: {
+			lead: "Magnets and a V-groove seat Kin in a second.",
+			captions: [],
+		},
+		bar: {
 			title: "Seats in the V-groove",
-			text: "Squat, bench, deadlift, press, rows. The groove centres Kin on the bar and the magnets hold it there.",
-			slot: "snap-barbell" as SlotId,
+			captions: [
+				"The groove centres Kin on the bar and the magnets hold it there.",
+				"Squat, bench, deadlift, press, rows.",
+			],
 		},
-		{
-			label: "Weight stack",
+		leap: {
+			title: "Lift it off when you're done",
+			captions: ["There's nothing to tighten."],
+		},
+		stack: {
 			title: "Sits on the top plate",
-			text: "Lat pulldown, cable rows, leg press, chest press. On a machine, Kin rides the stack the way it rides the bar.",
-			slot: "snap-stack" as SlotId,
+			captions: [
+				"Lat pulldown, cable rows, leg press, chest press.",
+				"On a machine, Kin rides the stack the way it rides the bar.",
+			],
 		},
-	],
+	} satisfies Record<string, FitBeat> as Record<"groove" | "bar" | "leap" | "stack", FitBeat>,
 };
 
 export const modesCopy = {
@@ -175,29 +194,11 @@ export const thesisCopy = {
 	],
 };
 
-/**
- * Tester quotes. PLACEHOLDERS: replace with real quotes (with permission) from
- * the first testers. While every quote is a placeholder, the section only shows
- * in preview mode (NEXT_PUBLIC_SHOW_MEDIA_PLACEHOLDER_LABELS not "false").
- */
-export const quotesCopy = {
-	eyebrow: "From the testers",
-	title: "The people who lifted with it first.",
-	featured: { quote: "Placeholder: the one line a tester said that sums Kin up.", name: "Tester name", placeholder: true },
-	quotes: [
-		{ quote: "Placeholder: a short reaction from a tester.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: what changed in their sessions once they stopped typing sets.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: something they noticed about bar speed they hadn't before.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: a coach's view on using Kin with clients.", name: "Tester name", placeholder: true },
-		{ quote: "Placeholder: a one-liner.", name: "Tester name", placeholder: true },
-	],
-};
-
 export const specsCopy = {
 	id: "specs",
 	title: "Tech specs",
 	intro: "Kin fits a motion sensor, a Bluetooth radio and a rechargeable battery into something the size of a key fob, with no buttons and nothing to snag on a bar.",
-	slot: "object-detail-1" as SlotId, // top-down render, read like a spec drawing
+	slot: "hero-turntable" as SlotId, // the pod turning slowly, so every side is seen
 };
 
 export const preorderCopy = {

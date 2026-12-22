@@ -7,9 +7,9 @@ import { KinLogo } from "@/kin/components/KinLogo";
 import { MediaSlot } from "@/kin/components/media/MediaSlot";
 import { KinLink } from "@/kin/components/ui";
 import { useWaitlist } from "@/kin/components/Waitlist";
-import { kinConfig, showPlaceholderLabels } from "@/kin/config";
+import { kinConfig } from "@/kin/config";
 import { faq } from "@/kin/content/faq";
-import { footerCopy, preorderCopy, quotesCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
+import { footerCopy, preorderCopy, specsCopy, thesisCopy } from "@/kin/content/landing";
 import { specs } from "@/kin/content/specs";
 import { trackUI } from "@/kin/lib/analytics";
 import { company } from "@/shared/company";
@@ -34,44 +34,18 @@ export const Thesis = () => (
 	</section>
 );
 
-/* ── Tester quotes: featured line, then a ruled row of cards ────────────── */
-
-export const Quotes = () => {
-	const all = [quotesCopy.featured, ...quotesCopy.quotes];
-	// Placeholders only show in preview mode; real quotes always show.
-	if (all.every(q => q.placeholder) && !showPlaceholderLabels) return null;
-	return (
-		<section className="kl-quotes kl-light" data-tone="light">
-			<div className="kl-wrap">
-				<div className="kl-quotes-head">
-					<div>
-						<p className="kl-eyebrow">{quotesCopy.eyebrow}</p>
-						<h2 className="kl-quotes-title">{quotesCopy.title}</h2>
-					</div>
-					<figure className="kl-quote-featured md:pt-8">
-						<blockquote>“{quotesCopy.featured.quote}”</blockquote>
-						<figcaption className="kl-quote-name">{quotesCopy.featured.name}</figcaption>
-					</figure>
-				</div>
-				<div className="kl-quote-grid">
-					{quotesCopy.quotes.map((q, i) => (
-						<figure key={i} className="kl-quote-card">
-							<blockquote>“{q.quote}”</blockquote>
-							<figcaption className="kl-quote-name">{q.name}</figcaption>
-						</figure>
-					))}
-				</div>
-			</div>
-		</section>
-	);
-};
-
 /* ── Specs: hero image + ruled grid of cells ────────────────────────────── */
+
+// While every value is a target, one tag by the heading says so instead of a tag in every cell.
+const allTarget = specs.rows.every(r => r.target);
 
 export const Specs = () => (
 	<section id={specsCopy.id} className="kl-specs">
 		<div className="kl-wrap">
-			<h2 className="kl-h2">{specsCopy.title}</h2>
+			<h2 className="kl-h2 kl-specs-title">
+				{specsCopy.title}
+				{allTarget && <span className="kl-tag">{specs.allTargetTag}</span>}
+			</h2>
 			<p className="kl-body kl-specs-intro">{specsCopy.intro}</p>
 			<div className="kl-specs-grid">
 				<div className="kl-specs-hero">
@@ -79,16 +53,18 @@ export const Specs = () => (
 				</div>
 				{specs.rows.map(r => (
 					<div key={r.label} className="kl-spec">
-						{specIcons[r.label] ?? specIcons.Size}
+						{specIcons[r.icon ?? r.label] ?? specIcons.Size}
 						<h3>
 							{r.label}
-							{r.target && <span className="kl-tag !h-[17px] !text-[9px]">{specs.targetTag}</span>}
+							{r.target && !allTarget && <span className="kl-tag !h-[17px] !text-[9px]">{specs.targetTag}</span>}
 						</h3>
 						<p>{r.value || specs.todoValue}</p>
 					</div>
 				))}
 			</div>
-			<p className="kl-specs-note">{specs.note}</p>
+			<p className="kl-specs-note">
+				{specs.inBox} {specs.note}
+			</p>
 		</div>
 	</section>
 );
@@ -160,7 +136,11 @@ export const Preorder = () => {
 					<p className="kl-po-small">{preorderCopy.small}</p>
 				</div>
 				<div className="kl-po-render">
-					<MediaSlot id={preorderCopy.slot} fill sizes="(min-width: 960px) 460px, 520px" />
+					{/* Idle float: the pod bobs and tilts while its shadow below tightens (CSS, kl-float). */}
+					<span className="kl-po-shadow" aria-hidden />
+					<div className="kl-po-float">
+						<MediaSlot id={preorderCopy.slot} fill sizes="(min-width: 960px) 460px, 320px" />
+					</div>
 				</div>
 			</div>
 		</section>

@@ -42,7 +42,6 @@ asset: { kind: "video", poster: "/kin/media/hero-loop/poster.jpg",
 ```ts
 // (a) image frames on <canvas>: f-0001.webp … f-0120.webp
 asset: { kind: "frames", pattern: "/kin/media/clip-barbell-sequence/f-{i}.webp", pad: 4, count: 120,
-         lowResPattern: "/kin/media/clip-barbell-sequence/lo/f-{i}.webp",
          poster: "/kin/media/clip-barbell-sequence/poster.jpg",
          fallbackLoop: { mp4: "/kin/media/clip-barbell-sequence/loop.mp4" } }
 // (b) a scrubbed video, encoded with a keyframe on every frame:
